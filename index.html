@@ -1051,7 +1051,7 @@ body:not([data-disp="tel"]) #sobre > .sus { height: calc(100% - 64px); }
 <section style="flex: none; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">Prazos e novidades</h2><a data-ir="Avisos" href="#/Avisos" style="min-height: 48px; min-width: 48px; display: flex; align-items: center; justify-content: flex-end; font-size: 15px; font-weight: 600">Ver todos</a></div>
 <a data-ir="Avaliacoes" href="#/Avaliacoes" style="background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; color: #16201C"><span data-b="prazoQuando" style="flex: none; align-self: center; font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 8px; background: #FFF6E0; color: #92400E"></span><span data-b="prazoTitulo" style="font-size: 16px"></span></a>
-<a data-if="notaNova" data-ir="NotaDetalhe" href="#/NotaDetalhe" style="background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; color: #16201C"><span style="flex: none; align-self: center; font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 8px; background: #FBEFF1; color: #9E1C33">Nota</span><span style="font-size: 16px">Nota nova: Métodos Numéricos</span></a><a data-if="temReserva" data-ir="Senha" href="#/Senha" style="background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; color: #16201C"><span style="flex: none; align-self: center; font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 8px; background: #FBEFF1; color: #9E1C33">Almoço</span><span data-b="reservaResumo" style="font-size: 16px"></span></a>
+<a data-if="notaNova" data-ir="NotaDetalhe" href="#/NotaDetalhe" style="background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; color: #16201C"><span style="flex: none; align-self: center; font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 8px; background: #FBEFF1; color: #9E1C33">Nota</span><span style="font-size: 16px">Nota nova: Métodos Numéricos</span></a><a data-if="semInscricao" data-ir="Inscricao" href="#/Inscricao" style="background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; color: #16201C"><span style="flex: none; align-self: center; font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 8px; background: #FFF6E0; color: #92400E">Até 15 dez</span><span style="font-size: 16px">Inscrição nos turnos</span></a><a data-if="temReserva" data-ir="Senha" href="#/Senha" style="background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; color: #16201C"><span style="flex: none; align-self: center; font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 8px; background: #FBEFF1; color: #9E1C33">Almoço</span><span data-b="reservaResumo" style="font-size: 16px"></span></a>
 </section>
 </main><a aria-label="Assistente com IA: tira as tuas dúvidas" data-ir="Assistente" href="#/Assistente" style="position: absolute; right: 16px; bottom: 84px; width: 48px; height: 48px; border-radius: 24px; background: #9E1C33; color: #FFFFFF; box-shadow: 0 4px 12px rgba(0,0,0,0.22); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" fill="none" height="24" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><rect height="12" rx="4" width="16" x="4" y="7"></rect><path d="M12 7V4"></path><circle cx="12" cy="3" r="1"></circle><path d="M9 12h.01M15 12h.01"></path><path d="M9.5 15.5h5"></path></svg></a>
 <nav aria-label="Navegação principal" style="flex: none; height: 78px; box-sizing: border-box; padding: 6px 6px 14px; background: #FFFFFF; border-top: 1px solid #E6E3DA; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
@@ -2170,6 +2170,7 @@ const V_EN = {
 };
 V.porLerN = () => String(porLer());
 V.semReserva = () => !E.reservas.length;
+V.semInscricao = () => !E.inscricao;
 V.semana = (d) => semanaTxt(d);
 V.almocoTitulo = () => almocoTxt('titulo');
 V.almocoPrato = () => almocoTxt('prato');
@@ -2557,6 +2558,8 @@ C.Docente = (root) => {
   });
   const msg = $('#msg', root);
   msg.addEventListener('input', () => { if (E.erroMensagem) { E.erroMensagem = ''; aplicar(root); } });
+  /* A caixa da mensagem abre pronta a escrever: escrever não precisa de um toque a mais. */
+  try { msg.focus({ preventScroll: true }); msg.setSelectionRange(msg.value.length, msg.value.length); } catch (e) { /* sem foco */ }
 };
 
 C.Inscricao = (root) => {
@@ -3799,14 +3802,14 @@ const TAREFAS = [
     esperados: ['Main', 'Assistente', 'Cantina', 'Reserva', 'Senha', 'CantinaEscolha'],
     sucesso: () => E.reservas.some((r) => r.dia === 'qua' && r.fila && PESO_FILA[r.fila] === Math.min.apply(null, filasDe(r.k, 'qua').map((f) => PESO_FILA[f[1]]))),
     resposta: 'Na Cantina do Col. Verney, a hora com menos fila é às 13:15. Termina sozinha quando a reserva fica feita.' },
-  { id: '6', hta: 'T5', textoEN: 'Register for an Industrial Automation lab group that still has places.', texto: 'Inscreve-te num turno prático de Automação Industrial que ainda tenha vagas.', minimo: 4,
+  { id: '6', hta: 'T5', textoEN: 'Register for an Industrial Automation lab group that still has places.', texto: 'Inscreve-te num turno prático de Automação Industrial que ainda tenha vagas.', minimo: 3,
     esperados: ['Main', 'Assistente', 'Academico', 'Inscricao', 'InscricaoResumo', 'InscricaoOK', 'Notas', 'Glossario'],
     sucesso: () => !!E.inscricao,
-    resposta: 'PL1 ou PL3 (o PL2 está esgotado). Termina sozinha quando confirma a inscrição.' },
-  { id: '7', hta: 'T6', textoEN: 'Send a message to the Electronics lecturer.', texto: 'Envia uma mensagem ao docente de Eletrónica.', minimo: 4,
+    resposta: 'PL1 ou PL3 (o PL2 está esgotado). Caminho mais curto: Início › «Inscrição nos turnos» › Continuar › Confirmar. Termina sozinha quando confirma a inscrição.' },
+  { id: '7', hta: 'T6', textoEN: 'Send a message to the Electronics lecturer.', texto: 'Envia uma mensagem ao docente de Eletrónica.', minimo: 3,
     esperados: ['Main', 'Assistente', 'Academico', 'Docente', 'DocenteEnviada', 'UC', 'Horario'],
     sucesso: () => E.mensagens.some((m) => m.nova && m.docente === 'ar'),
-    resposta: 'Termina sozinha quando a mensagem é enviada à ' + DADOS.docentes.ar.nome + '.' },
+    resposta: 'Caminho mais curto: Académico › ' + DADOS.docentes.ar.nome + ' › escrever › Enviar (a caixa da mensagem já abre pronta a escrever). Termina sozinha quando a mensagem é enviada.' },
 ];
 
 function registar(tipo, info) {
