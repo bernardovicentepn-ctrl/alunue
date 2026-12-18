@@ -157,6 +157,9 @@ body { margin: 0; background: #E4E1D8; font-family: Inter, system-ui, -apple-sys
 .sus .escala { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .sus .escala button { min-height: 44px; border-radius: 10px; border: 1px solid #D9D6CC; background: #FFFFFF; font: inherit; font-weight: 700; color: #16201C; cursor: pointer; }
 .sus .escala button[aria-pressed="true"] { background: #9E1C33; border-color: #9E1C33; color: #FFFFFF; }
+.sus .adj { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.sus .adj button { min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid #D9D6CC; background: #FFFFFF; font: inherit; font-weight: 600; color: #16201C; text-align: left; cursor: pointer; }
+.sus .adj button[aria-pressed="true"] { background: #9E1C33; border-color: #9E1C33; color: #FFFFFF; }
 .sus .extremos { display: flex; justify-content: space-between; font-size: 12px; color: #55605B; margin-top: 4px; }
 .sus footer { flex: none; padding: 10px 16px 20px; border-top: 1px solid #E6E3DA; display: flex; flex-direction: column; gap: 6px; }
 .sus footer .sb-botao { width: 100%; }
@@ -201,6 +204,8 @@ body { margin: 0; background: #E4E1D8; font-family: Inter, system-ui, -apple-sys
 .pm-tabela td.n { text-align: right; font-variant-numeric: tabular-nums; }
 .pm-meta-ok { color: #1E6B45; font-weight: 700; }
 .pm-meta-nao { color: #9E1C33; font-weight: 700; }
+.pm-alerta { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: #FBEAEC; border: 1px solid #E4A9B1; color: #6E1224; font-size: 13px; line-height: 1.4; }
+.pm-ok { color: #1F6B45; }
 .pm-nota { font-size: 12.5px; color: #55605B; margin: 6px 0 0; }
 .pm-saida { width: 100%; min-height: 140px; font: 12px ui-monospace, Menlo, monospace !important; }
 .pm-vazio { color: #55605B; font-style: italic; }
@@ -983,7 +988,7 @@ body:not([data-disp="tel"]) #sobre > .sus { height: calc(100% - 64px); }
 <rect fill="#F1EFE9" height="34" rx="4" stroke="#CFCABD" width="64" x="160" y="18"></rect><rect fill="#F1EFE9" height="30" rx="4" stroke="#CFCABD" width="76" x="30" y="92"></rect><rect fill="#F1EFE9" height="36" rx="4" stroke="#CFCABD" width="70" x="262" y="84"></rect>
 <circle cx="192" cy="70" fill="#9E1C33" r="10" stroke="#FFFFFF" stroke-width="3"></circle>
 <text fill="#16201C" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="192" y="104">Colégio dos Leões</text>
-</svg></div><section style="flex: none; background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Onde</span><span style="font-weight: 600; text-align: right">Colégio dos Leões</span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Atendimento</span><span style="font-weight: 600; text-align: right"><span data-b="t:leoesHora"></span></span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Contacto</span><span style="font-weight: 600; text-align: right">[E-MAIL]</span></div></section><a data-ir="Estudo" href="#/Estudo" style="background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; min-height: 48px; padding: 12px 16px; display: flex; align-items: center; gap: 14px; color: #16201C">
+</svg></div><section style="flex: none; background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Onde</span><span style="font-weight: 600; text-align: right">Colégio dos Leões</span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Atendimento</span><span style="font-weight: 600; text-align: right"><span data-b="t:leoesHora"></span></span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Contacto</span><span style="font-weight: 600; text-align: right">uevora@uevora.pt</span></div></section><a data-ir="Estudo" href="#/Estudo" style="background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; min-height: 48px; padding: 12px 16px; display: flex; align-items: center; gap: 14px; color: #16201C">
 <span style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #FBEFF1; color: #9E1C33; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M4 19.5V21h16"></path></svg></span>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">Biblioteca Jorge Araújo</strong><span style="font-size: 14px; color: #55605B">Ver lugares livres agora</span></span>
 <svg aria-hidden="true" fill="none" height="20" stroke="#55605B" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="m9 18 6-6-6-6"></path></svg>
@@ -1503,14 +1508,14 @@ body:not([data-disp="tel"]) #sobre > .sus { height: calc(100% - 64px); }
 <header style="flex: none; padding: 22px 12px 8px; display: flex; align-items: center; gap: 4px"><a aria-label="Voltar a Cantina" data-ir="Cantina" href="#/Cantina" style="flex: none; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #16201C"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22"><path d="m15 18-6-6 6-6"></path></svg></a><h1 style="flex: 1; margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">Senha de refeição</h1></header>
 <main style="flex: 1; min-height: 0; padding: 8px 16px 20px; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
 <section style="flex: none; background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; gap: 14px">
-<span style="flex: none; align-self: center; font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 8px; background: #FBEFF1; color: #9E1C33">Reserva confirmada</span>
+<span data-if="temReserva" style="flex: none; align-self: center; font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 8px; background: #FBEFF1; color: #9E1C33">Reserva confirmada</span>
 <div style="padding: 14px; background: #FFFFFF; border-radius: 12px; border: 1px solid #E6E3DA"><svg aria-label="Código QR da senha de refeição" fill="#16201C" height="200" role="img" viewbox="0 0 200 200" width="200"><rect height="8" width="8" x="0" y="0"></rect><rect height="8" width="8" x="0" y="8"></rect><rect height="8" width="8" x="0" y="16"></rect><rect height="8" width="8" x="0" y="24"></rect><rect height="8" width="8" x="0" y="32"></rect><rect height="8" width="8" x="0" y="40"></rect><rect height="8" width="8" x="0" y="48"></rect><rect height="8" width="8" x="0" y="64"></rect><rect height="8" width="8" x="0" y="72"></rect><rect height="8" width="8" x="0" y="88"></rect><rect height="8" width="8" x="0" y="104"></rect><rect height="8" width="8" x="0" y="112"></rect><rect height="8" width="8" x="0" y="128"></rect><rect height="8" width="8" x="0" y="144"></rect><rect height="8" width="8" x="0" y="152"></rect><rect height="8" width="8" x="0" y="160"></rect><rect height="8" width="8" x="0" y="168"></rect><rect height="8" width="8" x="0" y="176"></rect><rect height="8" width="8" x="0" y="184"></rect><rect height="8" width="8" x="0" y="192"></rect><rect height="8" width="8" x="8" y="0"></rect><rect height="8" width="8" x="8" y="48"></rect><rect height="8" width="8" x="8" y="64"></rect><rect height="8" width="8" x="8" y="72"></rect><rect height="8" width="8" x="8" y="80"></rect><rect height="8" width="8" x="8" y="88"></rect><rect height="8" width="8" x="8" y="104"></rect><rect height="8" width="8" x="8" y="112"></rect><rect height="8" width="8" x="8" y="144"></rect><rect height="8" width="8" x="8" y="192"></rect><rect height="8" width="8" x="16" y="0"></rect><rect height="8" width="8" x="16" y="16"></rect><rect height="8" width="8" x="16" y="24"></rect><rect height="8" width="8" x="16" y="32"></rect><rect height="8" width="8" x="16" y="48"></rect><rect height="8" width="8" x="16" y="72"></rect><rect height="8" width="8" x="16" y="88"></rect><rect height="8" width="8" x="16" y="104"></rect><rect height="8" width="8" x="16" y="112"></rect><rect height="8" width="8" x="16" y="120"></rect><rect height="8" width="8" x="16" y="128"></rect><rect height="8" width="8" x="16" y="144"></rect><rect height="8" width="8" x="16" y="160"></rect><rect height="8" width="8" x="16" y="168"></rect><rect height="8" width="8" x="16" y="176"></rect><rect height="8" width="8" x="16" y="192"></rect><rect height="8" width="8" x="24" y="0"></rect><rect height="8" width="8" x="24" y="16"></rect><rect height="8" width="8" x="24" y="24"></rect><rect height="8" width="8" x="24" y="32"></rect><rect height="8" width="8" x="24" y="48"></rect><rect height="8" width="8" x="24" y="72"></rect><rect height="8" width="8" x="24" y="96"></rect><rect height="8" width="8" x="24" y="112"></rect><rect height="8" width="8" x="24" y="120"></rect><rect height="8" width="8" x="24" y="128"></rect><rect height="8" width="8" x="24" y="144"></rect><rect height="8" width="8" x="24" y="160"></rect><rect height="8" width="8" x="24" y="168"></rect><rect height="8" width="8" x="24" y="176"></rect><rect height="8" width="8" x="24" y="192"></rect><rect height="8" width="8" x="32" y="0"></rect><rect height="8" width="8" x="32" y="16"></rect><rect height="8" width="8" x="32" y="24"></rect><rect height="8" width="8" x="32" y="32"></rect><rect height="8" width="8" x="32" y="48"></rect><rect height="8" width="8" x="32" y="72"></rect><rect height="8" width="8" x="32" y="80"></rect><rect height="8" width="8" x="32" y="96"></rect><rect height="8" width="8" x="32" y="104"></rect><rect height="8" width="8" x="32" y="128"></rect><rect height="8" width="8" x="32" y="144"></rect><rect height="8" width="8" x="32" y="160"></rect><rect height="8" width="8" x="32" y="168"></rect><rect height="8" width="8" x="32" y="176"></rect><rect height="8" width="8" x="32" y="192"></rect><rect height="8" width="8" x="40" y="0"></rect><rect height="8" width="8" x="40" y="48"></rect><rect height="8" width="8" x="40" y="96"></rect><rect height="8" width="8" x="40" y="112"></rect><rect height="8" width="8" x="40" y="120"></rect><rect height="8" width="8" x="40" y="144"></rect><rect height="8" width="8" x="40" y="192"></rect><rect height="8" width="8" x="48" y="0"></rect><rect height="8" width="8" x="48" y="8"></rect><rect height="8" width="8" x="48" y="16"></rect><rect height="8" width="8" x="48" y="24"></rect><rect height="8" width="8" x="48" y="32"></rect><rect height="8" width="8" x="48" y="40"></rect><rect height="8" width="8" x="48" y="48"></rect><rect height="8" width="8" x="48" y="64"></rect><rect height="8" width="8" x="48" y="72"></rect><rect height="8" width="8" x="48" y="80"></rect><rect height="8" width="8" x="48" y="120"></rect><rect height="8" width="8" x="48" y="144"></rect><rect height="8" width="8" x="48" y="152"></rect><rect height="8" width="8" x="48" y="160"></rect><rect height="8" width="8" x="48" y="168"></rect><rect height="8" width="8" x="48" y="176"></rect><rect height="8" width="8" x="48" y="184"></rect><rect height="8" width="8" x="48" y="192"></rect><rect height="8" width="8" x="56" y="80"></rect><rect height="8" width="8" x="56" y="104"></rect><rect height="8" width="8" x="56" y="120"></rect><rect height="8" width="8" x="64" y="24"></rect><rect height="8" width="8" x="64" y="32"></rect><rect height="8" width="8" x="64" y="48"></rect><rect height="8" width="8" x="64" y="56"></rect><rect height="8" width="8" x="64" y="64"></rect><rect height="8" width="8" x="64" y="72"></rect><rect height="8" width="8" x="64" y="80"></rect><rect height="8" width="8" x="64" y="96"></rect><rect height="8" width="8" x="64" y="104"></rect><rect height="8" width="8" x="64" y="112"></rect><rect height="8" width="8" x="64" y="128"></rect><rect height="8" width="8" x="64" y="136"></rect><rect height="8" width="8" x="64" y="176"></rect><rect height="8" width="8" x="64" y="184"></rect><rect height="8" width="8" x="64" y="192"></rect><rect height="8" width="8" x="72" y="16"></rect><rect height="8" width="8" x="72" y="24"></rect><rect height="8" width="8" x="72" y="32"></rect><rect height="8" width="8" x="72" y="40"></rect><rect height="8" width="8" x="72" y="48"></rect><rect height="8" width="8" x="72" y="64"></rect><rect height="8" width="8" x="72" y="72"></rect><rect height="8" width="8" x="72" y="80"></rect><rect height="8" width="8" x="72" y="88"></rect><rect height="8" width="8" x="72" y="144"></rect><rect height="8" width="8" x="72" y="184"></rect><rect height="8" width="8" x="72" y="192"></rect><rect height="8" width="8" x="80" y="0"></rect><rect height="8" width="8" x="80" y="16"></rect><rect height="8" width="8" x="80" y="24"></rect><rect height="8" width="8" x="80" y="32"></rect><rect height="8" width="8" x="80" y="40"></rect><rect height="8" width="8" x="80" y="48"></rect><rect height="8" width="8" x="80" y="56"></rect><rect height="8" width="8" x="80" y="64"></rect><rect height="8" width="8" x="80" y="72"></rect><rect height="8" width="8" x="80" y="80"></rect><rect height="8" width="8" x="80" y="88"></rect><rect height="8" width="8" x="80" y="96"></rect><rect height="8" width="8" x="80" y="120"></rect><rect height="8" width="8" x="80" y="128"></rect><rect height="8" width="8" x="80" y="136"></rect><rect height="8" width="8" x="80" y="144"></rect><rect height="8" width="8" x="80" y="152"></rect><rect height="8" width="8" x="80" y="176"></rect><rect height="8" width="8" x="80" y="184"></rect><rect height="8" width="8" x="80" y="192"></rect><rect height="8" width="8" x="88" y="0"></rect><rect height="8" width="8" x="88" y="8"></rect><rect height="8" width="8" x="88" y="16"></rect><rect height="8" width="8" x="88" y="32"></rect><rect height="8" width="8" x="88" y="40"></rect><rect height="8" width="8" x="88" y="64"></rect><rect height="8" width="8" x="88" y="80"></rect><rect height="8" width="8" x="88" y="120"></rect><rect height="8" width="8" x="88" y="128"></rect><rect height="8" width="8" x="88" y="136"></rect><rect height="8" width="8" x="88" y="168"></rect><rect height="8" width="8" x="88" y="176"></rect><rect height="8" width="8" x="96" y="32"></rect><rect height="8" width="8" x="96" y="48"></rect><rect height="8" width="8" x="96" y="56"></rect><rect height="8" width="8" x="96" y="64"></rect><rect height="8" width="8" x="96" y="72"></rect><rect height="8" width="8" x="96" y="80"></rect><rect height="8" width="8" x="96" y="104"></rect><rect height="8" width="8" x="96" y="136"></rect><rect height="8" width="8" x="96" y="144"></rect><rect height="8" width="8" x="96" y="152"></rect><rect height="8" width="8" x="96" y="160"></rect><rect height="8" width="8" x="96" y="168"></rect><rect height="8" width="8" x="104" y="0"></rect><rect height="8" width="8" x="104" y="24"></rect><rect height="8" width="8" x="104" y="64"></rect><rect height="8" width="8" x="104" y="72"></rect><rect height="8" width="8" x="104" y="88"></rect><rect height="8" width="8" x="104" y="112"></rect><rect height="8" width="8" x="104" y="120"></rect><rect height="8" width="8" x="104" y="144"></rect><rect height="8" width="8" x="104" y="152"></rect><rect height="8" width="8" x="104" y="160"></rect><rect height="8" width="8" x="104" y="184"></rect><rect height="8" width="8" x="112" y="16"></rect><rect height="8" width="8" x="112" y="32"></rect><rect height="8" width="8" x="112" y="40"></rect><rect height="8" width="8" x="112" y="80"></rect><rect height="8" width="8" x="112" y="104"></rect><rect height="8" width="8" x="112" y="112"></rect><rect height="8" width="8" x="112" y="120"></rect><rect height="8" width="8" x="112" y="128"></rect><rect height="8" width="8" x="112" y="144"></rect><rect height="8" width="8" x="112" y="152"></rect><rect height="8" width="8" x="112" y="160"></rect><rect height="8" width="8" x="112" y="176"></rect><rect height="8" width="8" x="112" y="184"></rect><rect height="8" width="8" x="120" y="8"></rect><rect height="8" width="8" x="120" y="48"></rect><rect height="8" width="8" x="120" y="56"></rect><rect height="8" width="8" x="120" y="64"></rect><rect height="8" width="8" x="120" y="72"></rect><rect height="8" width="8" x="120" y="88"></rect><rect height="8" width="8" x="120" y="96"></rect><rect height="8" width="8" x="120" y="120"></rect><rect height="8" width="8" x="120" y="152"></rect><rect height="8" width="8" x="120" y="168"></rect><rect height="8" width="8" x="120" y="176"></rect><rect height="8" width="8" x="128" y="24"></rect><rect height="8" width="8" x="128" y="64"></rect><rect height="8" width="8" x="128" y="80"></rect><rect height="8" width="8" x="128" y="120"></rect><rect height="8" width="8" x="128" y="152"></rect><rect height="8" width="8" x="128" y="160"></rect><rect height="8" width="8" x="128" y="168"></rect><rect height="8" width="8" x="128" y="176"></rect><rect height="8" width="8" x="128" y="184"></rect><rect height="8" width="8" x="128" y="192"></rect><rect height="8" width="8" x="136" y="88"></rect><rect height="8" width="8" x="136" y="112"></rect><rect height="8" width="8" x="136" y="136"></rect><rect height="8" width="8" x="136" y="152"></rect><rect height="8" width="8" x="136" y="160"></rect><rect height="8" width="8" x="136" y="184"></rect><rect height="8" width="8" x="136" y="192"></rect><rect height="8" width="8" x="144" y="0"></rect><rect height="8" width="8" x="144" y="8"></rect><rect height="8" width="8" x="144" y="16"></rect><rect height="8" width="8" x="144" y="24"></rect><rect height="8" width="8" x="144" y="32"></rect><rect height="8" width="8" x="144" y="40"></rect><rect height="8" width="8" x="144" y="48"></rect><rect height="8" width="8" x="144" y="72"></rect><rect height="8" width="8" x="144" y="80"></rect><rect height="8" width="8" x="144" y="88"></rect><rect height="8" width="8" x="144" y="104"></rect><rect height="8" width="8" x="144" y="120"></rect><rect height="8" width="8" x="144" y="128"></rect><rect height="8" width="8" x="144" y="136"></rect><rect height="8" width="8" x="144" y="160"></rect><rect height="8" width="8" x="144" y="192"></rect><rect height="8" width="8" x="152" y="0"></rect><rect height="8" width="8" x="152" y="48"></rect><rect height="8" width="8" x="152" y="64"></rect><rect height="8" width="8" x="152" y="72"></rect><rect height="8" width="8" x="152" y="88"></rect><rect height="8" width="8" x="152" y="96"></rect><rect height="8" width="8" x="152" y="104"></rect><rect height="8" width="8" x="152" y="128"></rect><rect height="8" width="8" x="152" y="136"></rect><rect height="8" width="8" x="152" y="168"></rect><rect height="8" width="8" x="152" y="176"></rect><rect height="8" width="8" x="152" y="192"></rect><rect height="8" width="8" x="160" y="0"></rect><rect height="8" width="8" x="160" y="16"></rect><rect height="8" width="8" x="160" y="24"></rect><rect height="8" width="8" x="160" y="32"></rect><rect height="8" width="8" x="160" y="48"></rect><rect height="8" width="8" x="160" y="64"></rect><rect height="8" width="8" x="160" y="96"></rect><rect height="8" width="8" x="160" y="112"></rect><rect height="8" width="8" x="160" y="128"></rect><rect height="8" width="8" x="160" y="136"></rect><rect height="8" width="8" x="160" y="160"></rect><rect height="8" width="8" x="160" y="168"></rect><rect height="8" width="8" x="160" y="184"></rect><rect height="8" width="8" x="160" y="192"></rect><rect height="8" width="8" x="168" y="0"></rect><rect height="8" width="8" x="168" y="16"></rect><rect height="8" width="8" x="168" y="24"></rect><rect height="8" width="8" x="168" y="32"></rect><rect height="8" width="8" x="168" y="48"></rect><rect height="8" width="8" x="168" y="64"></rect><rect height="8" width="8" x="168" y="72"></rect><rect height="8" width="8" x="168" y="80"></rect><rect height="8" width="8" x="168" y="88"></rect><rect height="8" width="8" x="168" y="96"></rect><rect height="8" width="8" x="168" y="112"></rect><rect height="8" width="8" x="168" y="128"></rect><rect height="8" width="8" x="168" y="136"></rect><rect height="8" width="8" x="168" y="144"></rect><rect height="8" width="8" x="168" y="152"></rect><rect height="8" width="8" x="168" y="160"></rect><rect height="8" width="8" x="168" y="184"></rect><rect height="8" width="8" x="168" y="192"></rect><rect height="8" width="8" x="176" y="0"></rect><rect height="8" width="8" x="176" y="16"></rect><rect height="8" width="8" x="176" y="24"></rect><rect height="8" width="8" x="176" y="32"></rect><rect height="8" width="8" x="176" y="48"></rect><rect height="8" width="8" x="176" y="72"></rect><rect height="8" width="8" x="176" y="88"></rect><rect height="8" width="8" x="176" y="96"></rect><rect height="8" width="8" x="176" y="112"></rect><rect height="8" width="8" x="176" y="144"></rect><rect height="8" width="8" x="176" y="176"></rect><rect height="8" width="8" x="176" y="184"></rect><rect height="8" width="8" x="176" y="192"></rect><rect height="8" width="8" x="184" y="0"></rect><rect height="8" width="8" x="184" y="48"></rect><rect height="8" width="8" x="184" y="64"></rect><rect height="8" width="8" x="184" y="72"></rect><rect height="8" width="8" x="184" y="88"></rect><rect height="8" width="8" x="184" y="96"></rect><rect height="8" width="8" x="184" y="104"></rect><rect height="8" width="8" x="184" y="136"></rect><rect height="8" width="8" x="184" y="144"></rect><rect height="8" width="8" x="184" y="152"></rect><rect height="8" width="8" x="184" y="160"></rect><rect height="8" width="8" x="184" y="168"></rect><rect height="8" width="8" x="184" y="176"></rect><rect height="8" width="8" x="184" y="184"></rect><rect height="8" width="8" x="192" y="0"></rect><rect height="8" width="8" x="192" y="8"></rect><rect height="8" width="8" x="192" y="16"></rect><rect height="8" width="8" x="192" y="24"></rect><rect height="8" width="8" x="192" y="32"></rect><rect height="8" width="8" x="192" y="40"></rect><rect height="8" width="8" x="192" y="48"></rect><rect height="8" width="8" x="192" y="80"></rect><rect height="8" width="8" x="192" y="96"></rect><rect height="8" width="8" x="192" y="104"></rect><rect height="8" width="8" x="192" y="112"></rect><rect height="8" width="8" x="192" y="120"></rect><rect height="8" width="8" x="192" y="128"></rect><rect height="8" width="8" x="192" y="144"></rect><rect height="8" width="8" x="192" y="160"></rect><rect height="8" width="8" x="192" y="168"></rect><rect height="8" width="8" x="192" y="176"></rect><rect height="8" width="8" x="192" y="184"></rect><rect height="8" width="8" x="192" y="192"></rect></svg></div>
 <strong data-b="senhaDiaHora" style="font-family: 'Space Grotesk', sans-serif; font-size: 22px"></strong>
 <span data-b="senhaDetalhe" style="font-size: 16px; color: #55605B; text-align: center"></span>
 <span data-b="senhaCodigo" style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #55605B"></span><span style="font-size: 14px; color: #55605B; display: flex; gap: 6px; align-items: center"><svg aria-hidden="true" fill="none" height="16" stroke="#55605B" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M5 13a10 10 0 0 1 14 0"></path><path d="M8.5 16.5a5 5 0 0 1 7 0"></path><path d="M12 20h.01"></path><path d="M2 9a15 15 0 0 1 20 0"></path></svg>Funciona sem rede</span>
 </section>
 <div style="flex: 1"></div>
-<a data-ir="SenhaCancelar" href="#/SenhaCancelar" style="flex: none; min-height: 50px; border-radius: 14px; border: 1px solid #D9D6CC; background: #FFFFFF; color: #16201C; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center">Cancelar reserva</a>
+<a data-if="temReserva" data-ir="SenhaCancelar" href="#/SenhaCancelar" style="flex: none; min-height: 50px; border-radius: 14px; border: 1px solid #D9D6CC; background: #FFFFFF; color: #16201C; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center">Cancelar reserva</a>
 <a data-ir="Main" href="#/Main" style="flex: none; min-height: 52px; border-radius: 14px; background: #9E1C33; color: #FFFFFF; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center">Concluído</a>
 </main>
 </div></template>
@@ -1548,7 +1553,7 @@ body:not([data-disp="tel"]) #sobre > .sus { height: calc(100% - 64px); }
 <rect fill="#F1EFE9" height="34" rx="4" stroke="#CFCABD" width="64" x="160" y="18"></rect><rect fill="#F1EFE9" height="30" rx="4" stroke="#CFCABD" width="76" x="30" y="92"></rect><rect fill="#F1EFE9" height="36" rx="4" stroke="#CFCABD" width="70" x="262" y="84"></rect>
 <circle cx="192" cy="70" fill="#9E1C33" r="10" stroke="#FFFFFF" stroke-width="3"></circle>
 <text fill="#16201C" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="192" y="104">Rua Duques de Cadaval</text>
-</svg></div><section style="flex: none; background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Onde</span><span style="font-weight: 600; text-align: right">Rua Duques de Cadaval</span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Atendimento</span><span style="font-weight: 600; text-align: right"><span data-b="t:servAcadHora"></span></span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Contacto</span><span style="font-weight: 600; text-align: right">[E-MAIL]</span></div></section><div style="flex: 1"></div><a data-ir="Assistente" href="#/Assistente" style="flex: none; min-height: 50px; border-radius: 14px; border: 1px solid #D9D6CC; background: #FFFFFF; color: #16201C; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><rect height="12" rx="4" width="16" x="4" y="7"></rect><path d="M12 7V4"></path><circle cx="12" cy="3" r="1"></circle><path d="M9 12h.01M15 12h.01"></path><path d="M9.5 15.5h5"></path></svg>Perguntar ao assistente</a>
+</svg></div><section style="flex: none; background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Onde</span><span style="font-weight: 600; text-align: right">Rua Duques de Cadaval</span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Atendimento</span><span style="font-weight: 600; text-align: right">até às <span data-b="t:servAcadHora"></span></span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Contacto</span><span style="font-weight: 600; text-align: right">atendimento@sac.uevora.pt</span></div></section><div style="flex: 1"></div><a data-ir="Assistente" href="#/Assistente" style="flex: none; min-height: 50px; border-radius: 14px; border: 1px solid #D9D6CC; background: #FFFFFF; color: #16201C; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><rect height="12" rx="4" width="16" x="4" y="7"></rect><path d="M12 7V4"></path><circle cx="12" cy="3" r="1"></circle><path d="M9 12h.01M15 12h.01"></path><path d="M9.5 15.5h5"></path></svg>Perguntar ao assistente</a>
 </main>
 <nav aria-label="Navegação principal" style="flex: none; height: 78px; box-sizing: border-box; padding: 6px 6px 14px; background: #FFFFFF; border-top: 1px solid #E6E3DA; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
 <a data-ir="Main" href="#/Main" style="min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #55605B; font-size: 12px; font-weight: 500"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"></path></svg>Início</a>
@@ -1569,7 +1574,7 @@ body:not([data-disp="tel"]) #sobre > .sus { height: calc(100% - 64px); }
 <rect fill="#F1EFE9" height="34" rx="4" stroke="#CFCABD" width="64" x="160" y="18"></rect><rect fill="#F1EFE9" height="30" rx="4" stroke="#CFCABD" width="76" x="30" y="92"></rect><rect fill="#F1EFE9" height="36" rx="4" stroke="#CFCABD" width="70" x="262" y="84"></rect>
 <circle cx="192" cy="70" fill="#9E1C33" r="10" stroke="#FFFFFF" stroke-width="3"></circle>
 <text fill="#16201C" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="192" y="104"><span data-b="t:servDIMMorada"></span></text>
-</svg></div><section style="flex: none; background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Onde</span><span style="font-weight: 600; text-align: right"><span data-b="t:servDIMMorada"></span></span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Atendimento</span><span style="font-weight: 600; text-align: right"><span data-b="t:servDIMHora"></span></span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Contacto</span><span style="font-weight: 600; text-align: right">[E-MAIL]</span></div></section><div style="flex: 1"></div><a data-ir="Assistente" href="#/Assistente" style="flex: none; min-height: 50px; border-radius: 14px; border: 1px solid #D9D6CC; background: #FFFFFF; color: #16201C; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><rect height="12" rx="4" width="16" x="4" y="7"></rect><path d="M12 7V4"></path><circle cx="12" cy="3" r="1"></circle><path d="M9 12h.01M15 12h.01"></path><path d="M9.5 15.5h5"></path></svg>Perguntar ao assistente</a>
+</svg></div><section style="flex: none; background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Onde</span><span style="font-weight: 600; text-align: right"><span data-b="t:servDIMMorada"></span></span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Atendimento</span><span style="font-weight: 600; text-align: right">até às <span data-b="t:servDIMHora"></span></span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Contacto</span><span style="font-weight: 600; text-align: right">mobilidade@uevora.pt</span></div></section><div style="flex: 1"></div><a data-ir="Assistente" href="#/Assistente" style="flex: none; min-height: 50px; border-radius: 14px; border: 1px solid #D9D6CC; background: #FFFFFF; color: #16201C; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><rect height="12" rx="4" width="16" x="4" y="7"></rect><path d="M12 7V4"></path><circle cx="12" cy="3" r="1"></circle><path d="M9 12h.01M15 12h.01"></path><path d="M9.5 15.5h5"></path></svg>Perguntar ao assistente</a>
 </main>
 <nav aria-label="Navegação principal" style="flex: none; height: 78px; box-sizing: border-box; padding: 6px 6px 14px; background: #FFFFFF; border-top: 1px solid #E6E3DA; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
 <a data-ir="Main" href="#/Main" style="min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #55605B; font-size: 12px; font-weight: 500"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"></path></svg>Início</a>
@@ -1590,7 +1595,7 @@ body:not([data-disp="tel"]) #sobre > .sus { height: calc(100% - 64px); }
 <rect fill="#F1EFE9" height="34" rx="4" stroke="#CFCABD" width="64" x="160" y="18"></rect><rect fill="#F1EFE9" height="30" rx="4" stroke="#CFCABD" width="76" x="30" y="92"></rect><rect fill="#F1EFE9" height="36" rx="4" stroke="#CFCABD" width="70" x="262" y="84"></rect>
 <circle cx="192" cy="70" fill="#9E1C33" r="10" stroke="#FFFFFF" stroke-width="3"></circle>
 <text fill="#16201C" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="192" y="104"><span data-b="t:servInfMorada"></span></text>
-</svg></div><section style="flex: none; background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Onde</span><span style="font-weight: 600; text-align: right"><span data-b="t:servInfMorada"></span></span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Atendimento</span><span style="font-weight: 600; text-align: right"><span data-b="t:servInfHora"></span></span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Contacto</span><span style="font-weight: 600; text-align: right">[E-MAIL]</span></div></section><div style="flex: 1"></div><a data-ir="Assistente" href="#/Assistente" style="flex: none; min-height: 50px; border-radius: 14px; border: 1px solid #D9D6CC; background: #FFFFFF; color: #16201C; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><rect height="12" rx="4" width="16" x="4" y="7"></rect><path d="M12 7V4"></path><circle cx="12" cy="3" r="1"></circle><path d="M9 12h.01M15 12h.01"></path><path d="M9.5 15.5h5"></path></svg>Perguntar ao assistente</a>
+</svg></div><section style="flex: none; background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Onde</span><span style="font-weight: 600; text-align: right"><span data-b="t:servInfMorada"></span></span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Atendimento</span><span style="font-weight: 600; text-align: right">até às <span data-b="t:servInfHora"></span></span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Contacto</span><span style="font-weight: 600; text-align: right">apoio@si.uevora.pt</span></div></section><div style="flex: 1"></div><a data-ir="Assistente" href="#/Assistente" style="flex: none; min-height: 50px; border-radius: 14px; border: 1px solid #D9D6CC; background: #FFFFFF; color: #16201C; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><rect height="12" rx="4" width="16" x="4" y="7"></rect><path d="M12 7V4"></path><circle cx="12" cy="3" r="1"></circle><path d="M9 12h.01M15 12h.01"></path><path d="M9.5 15.5h5"></path></svg>Perguntar ao assistente</a>
 </main>
 <nav aria-label="Navegação principal" style="flex: none; height: 78px; box-sizing: border-box; padding: 6px 6px 14px; background: #FFFFFF; border-top: 1px solid #E6E3DA; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
 <a data-ir="Main" href="#/Main" style="min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #55605B; font-size: 12px; font-weight: 500"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"></path></svg>Início</a>
@@ -1611,7 +1616,7 @@ body:not([data-disp="tel"]) #sobre > .sus { height: calc(100% - 64px); }
 <rect fill="#F1EFE9" height="34" rx="4" stroke="#CFCABD" width="64" x="160" y="18"></rect><rect fill="#F1EFE9" height="30" rx="4" stroke="#CFCABD" width="76" x="30" y="92"></rect><rect fill="#F1EFE9" height="36" rx="4" stroke="#CFCABD" width="70" x="262" y="84"></rect>
 <circle cx="192" cy="70" fill="#9E1C33" r="10" stroke="#FFFFFF" stroke-width="3"></circle>
 <text fill="#16201C" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="192" y="104">Largo Senhora da Natividade</text>
-</svg></div><section style="flex: none; background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Onde</span><span style="font-weight: 600; text-align: right">Largo Senhora da Natividade</span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Atendimento</span><span style="font-weight: 600; text-align: right"><span data-b="t:servSASUEHora"></span></span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Contacto</span><span style="font-weight: 600; text-align: right">[E-MAIL]</span></div></section><div style="flex: 1"></div><a data-ir="Assistente" href="#/Assistente" style="flex: none; min-height: 50px; border-radius: 14px; border: 1px solid #D9D6CC; background: #FFFFFF; color: #16201C; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><rect height="12" rx="4" width="16" x="4" y="7"></rect><path d="M12 7V4"></path><circle cx="12" cy="3" r="1"></circle><path d="M9 12h.01M15 12h.01"></path><path d="M9.5 15.5h5"></path></svg>Perguntar ao assistente</a>
+</svg></div><section style="flex: none; background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Onde</span><span style="font-weight: 600; text-align: right">Largo Senhora da Natividade</span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Atendimento</span><span style="font-weight: 600; text-align: right">até às <span data-b="t:servSASUEHora"></span></span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span style="color: #55605B">Contacto</span><span style="font-weight: 600; text-align: right">geral@sas.uevora.pt</span></div></section><div style="flex: 1"></div><a data-ir="Assistente" href="#/Assistente" style="flex: none; min-height: 50px; border-radius: 14px; border: 1px solid #D9D6CC; background: #FFFFFF; color: #16201C; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><rect height="12" rx="4" width="16" x="4" y="7"></rect><path d="M12 7V4"></path><circle cx="12" cy="3" r="1"></circle><path d="M9 12h.01M15 12h.01"></path><path d="M9.5 15.5h5"></path></svg>Perguntar ao assistente</a>
 </main>
 <nav aria-label="Navegação principal" style="flex: none; height: 78px; box-sizing: border-box; padding: 6px 6px 14px; background: #FFFFFF; border-top: 1px solid #E6E3DA; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
 <a data-ir="Main" href="#/Main" style="min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #55605B; font-size: 12px; font-weight: 500"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"></path></svg>Início</a>
@@ -2737,7 +2742,7 @@ const LUGARES = [
   { chaves: ['dim', 'internacionalizacao', 'mobilidade'], texto: 'A Divisão de Internacionalização e Mobilidade fica no ' + DADOS.textos.servDIMMorada + '.', ir: 'ServDIM', rot: 'Ver Internacionalização e Mobilidade' },
   { chaves: ['servicos de informatica', 'informatica'], texto: 'Os Serviços de Informática ficam no ' + DADOS.textos.servInfMorada + '.', ir: 'ServInformatica', rot: 'Ver Serviços de Informática' },
   { chaves: ['colegio dos leoes', 'leoes'], texto: 'O Colégio dos Leões é o polo de arquitetura e artes, fora do centro histórico, a ' + DADOS.textos.leoesMin + ' min a pé do centro. Também lá chegas no autocarro urbano, linha ' + DADOS.textos.leoesLinha + '.', ir: 'Leoes', rot: 'Ver o Colégio dos Leões' },
-  { chaves: ['colegio verney', 'verney', 'luis antonio verney'], texto: 'O Colégio Luís António Verney é onde tens a maior parte das aulas.', ir: 'Servicos', rot: 'Ver o campus' },
+  { chaves: ['colegio verney', 'verney', 'luis antonio verney'], texto: 'O Colégio Luís António Verney fica na Rua Romão Ramalho, 59, e é onde tens a maior parte das aulas.', ir: 'Servicos', rot: 'Ver o campus' },
   { chaves: ['cantina'], texto: 'A cantina mais perto das tuas aulas é a Cantina do Col. Verney, a 2 min a pé.', ir: 'Cantina', rot: 'Abrir a Cantina' },
 ];
 const GLOSS = [
@@ -2769,6 +2774,7 @@ const INTENCOES = [
   ['definicoes', (q) => {
     if (/(tamanho|aumentar|diminuir) d[ao] (letra|texto)|letra maior|texto maior|letras maiores|letra mais pequena/.test(q)) return { texto: 'Podes mudar o tamanho do texto no Perfil.', links: [{ rot: 'Mudar o tamanho do texto', ir: 'TamanhoTexto' }] };
     if (/idioma|ingles|english|lingua/.test(q)) return { texto: 'Podes mudar o idioma da app no Perfil.', links: [{ rot: 'Abrir o Perfil', ir: 'Perfil' }] };
+    if (/modo escuro|tema escuro|modo noturno|modo noite|fundo escuro|contraste/.test(q)) return { texto: 'A app ainda não tem modo escuro. No Perfil podes mudar o tamanho do texto e o idioma.', links: [{ rot: 'Abrir o Perfil', ir: 'Perfil' }] };
     return null;
   }],
   ['exportar-calendario', (q) => {
@@ -2820,11 +2826,21 @@ const INTENCOES = [
     const desc = E.turnos.map((t) => t.nome + ' (' + t.dia.toLowerCase() + ', ' + t.ini + ' – ' + t.fim + ') ' + (t.vagas > 0 ? 'tem ' + t.vagas + (t.vagas === 1 ? ' vaga' : ' vagas') : 'está esgotado'));
     return { texto: 'As inscrições nos turnos do 2.º semestre estão abertas até ' + DADOS.textos.inscricoesAte + '. Em Automação Industrial, ' + juntar(desc) + '.', links: [{ rot: 'Inscrever-me num turno', ir: 'Inscricao' }] };
   }],
+  ['docente', (q) => {
+    if (!/professor|professora| prof | stor |docente|mensagem|contactar|contacto|falar com|atendimento|regente|quem (da|ensina|leciona)/.test(q)) return null;
+    const uc = ucDe(q);
+    if (!uc) return { texto: 'Os teus docentes deste semestre são:\n' + Object.keys(DADOS.ucs).map((id) => '• ' + UC(id).nome + ': ' + DOC(UC(id).docente).nome).join('\n'), links: [{ rot: 'Abrir o Académico', ir: 'Academico' }] };
+    const id = UC(uc).docente, d = DOC(id), fem = /^Prof\.ª/.test(d.nome);
+    let texto = (fem ? 'A docente' : 'O docente') + ' de ' + UC(uc).nome + ' é ' + (fem ? 'a ' : 'o ') + d.nome + '.';
+    if (d.atendimento) texto += ' Tem atendimento à quarta, das ' + d.atendimento.replace(/\s*–\s*/, ' às ') + '.';
+    texto += id === 'ar' ? ' Podes enviar-lhe uma mensagem pela app.' : ' Encontras os docentes no separador Académico.';
+    return { texto, links: [id === 'ar' ? { rot: 'Enviar mensagem', ir: 'Docente' } : { rot: 'Abrir o Académico', ir: 'Academico' }] };
+  }],
   ['informatica', (q) => (/moodle|e mail|email|wifi|wi fi|eduroam|internet|palavra passe|password|informatica|conta da ue|conta da universidade|esqueci/.test(q) && !/ onde (e|ficam?|sao) /.test(q) ?
     { texto: 'Isso é com os Serviços de Informática, no ' + DADOS.textos.servInfMorada + '. Tratam da conta e palavra-passe, do Wi-Fi eduroam, do e-mail institucional e do Moodle.',
       links: [{ rot: 'Ver Serviços de Informática', ir: 'ServInformatica' }] } : null)],
   ['notas', (q) => {
-    if (!(/ nota | notas |pauta|classificac|passei|chumbei|aprovad/.test(q) || (/ media /.test(q) && !/fila/.test(q)))) return null;
+    if (!(/ nota | notas |pauta|classificac|passei|chumbei|aprovad|quanto (tive|tirei)|(tive|tirei) (a|em|no|na) /.test(q) || (/ media /.test(q) && !/fila/.test(q)))) return null;
     const uc = ucDe(q);
     if (/ media /.test(q) && !/pauta/.test(q) && !uc) {
       return { texto: 'A tua média de curso é ' + virg(DADOS.estudante.mediaCurso.toFixed(1)) + ' valores, com ' + DADOS.estudante.ects + ' de ' + DADOS.estudante.ectsTotal + ' ECTS feitos. No simulador vês como fica a média com as notas que esperas ter.',
@@ -2893,19 +2909,9 @@ const INTENCOES = [
     }
     return { texto: l.texto, links: [{ rot: l.rot, ir: l.ir }] };
   }],
-  ['docente', (q) => {
-    if (!/professor|professora| prof | stor |docente|mensagem|contactar|contacto|falar com|atendimento|regente/.test(q)) return null;
-    const uc = ucDe(q);
-    if (!uc) return { texto: 'Os teus docentes deste semestre são:\n' + Object.keys(DADOS.ucs).map((id) => '• ' + UC(id).nome + ': ' + DOC(UC(id).docente).nome).join('\n'), links: [{ rot: 'Abrir o Académico', ir: 'Academico' }] };
-    const id = UC(uc).docente, d = DOC(id), fem = /^Prof\.ª/.test(d.nome);
-    let texto = (fem ? 'A docente' : 'O docente') + ' de ' + UC(uc).nome + ' é ' + (fem ? 'a ' : 'o ') + d.nome + '.';
-    if (d.atendimento) texto += ' Tem atendimento à quarta, das ' + d.atendimento.replace(/\s*–\s*/, ' às ') + '.';
-    texto += id === 'ar' ? ' Podes enviar-lhe uma mensagem pela app.' : ' Encontras os docentes no separador Académico.';
-    return { texto, links: [id === 'ar' ? { rot: 'Enviar mensagem', ir: 'Docente' } : { rot: 'Abrir o Académico', ir: 'Academico' }] };
-  }],
   ['aulas', (q) => {
     const uc = ucDe(q), dia = diaDe(q);
-    const comida = /comer|comida|ementa|almoc|jantar|prato|menu|cantina|fila|refeic|saldo/.test(q);
+    const comida = /comer|comida|ementa|almoc|jantar|prato|menu|cantina|fila|refeic|saldo|peixe|carne|vegetarian|vegan|sopa|sobremesa/.test(q);
     if (!(/ aula| aulas|horario| sala | salas |cancelad|alterac|alterad|mudou|mudanca|mudaram/.test(q) || (dia && !comida && / (tenho|ha|temos) /.test(q)) ||
       (uc && / (quando|que horas|a que horas) (tenho|e|sao) /.test(q)))) return null;
     const hojeD = DADOS.relogio.dia;
@@ -2952,7 +2958,7 @@ const INTENCOES = [
   }],
   ['cantina', (q) => {
     const reservaSala = /reserv/.test(q) && / (sala|salas) /.test(q);
-    if (reservaSala || !/saldo|cantina|almoco|almocar|jantar|refeic|ementa|menu|prato|comer|comida|senha|fila|carreg|mb way|multibanco|dinheiro|reserv/.test(q)) return null;
+    if (reservaSala || !/saldo|cantina|almoco|almocar|jantar|refeic|ementa|menu|prato|comer|comida|peixe|carne|vegetarian|vegan|sopa|senha|fila|carreg|mb way|multibanco|dinheiro|reserv/.test(q)) return null;
     const k = /fonseca/.test(q) ? 'k2' : /mitra/.test(q) ? 'k3' : (DADOS.ementas[E.cantina.k] ? E.cantina.k : 'k1');
     const cant = DADOS.cantinas.find((c) => c.id === k);
     if (/carreg|mb way|multibanco/.test(q)) {
@@ -2970,12 +2976,13 @@ const INTENCOES = [
       if (!h) return { texto: 'Só tenho a previsão das filas de terça a sexta.', links: [{ rot: 'Abrir a Cantina', ir: 'Cantina' }] };
       return { texto: maius(quandoDia(dia)) + ', ' + emSala(cant.curto) + ', a hora com menos fila deve ser às ' + h + '.', links: [{ rot: 'Reservar para ' + diaNome(dia).toLowerCase(), ir: 'Cantina', acao: 'chatDia:' + dia }] };
     }
-    if (/ementa|menu|prato|comer|comida|almoco|almocar|jantar/.test(q) && !/reserv/.test(q)) {
-      let dia = diaPedido;
+    if (/ementa|menu|prato|comer|comida|almoco|almocar|jantar|peixe|carne|vegetarian|vegan|sopa/.test(q) && !/reserv/.test(q)) {
+      let dia = diaPedido, pre = '';
+      if (dia === DADOS.relogio.dia && !DADOS.ementas[k][dia]) { pre = 'Para hoje já não dá: as reservas fecham às ' + DADOS.limiteReserva + ' do próprio dia. '; dia = null; }
       if (!dia) dia = DADOS.ementas[k][DADOS.relogio.dia] ? DADOS.relogio.dia : ORDEM_DIAS[ORDEM_DIAS.indexOf(DADOS.relogio.dia) + 1];
       const em = dia && dia !== 'fds' && DADOS.ementas[k][dia];
       if (!em) return { texto: 'Só tenho as ementas de terça a sexta desta semana.', links: [{ rot: 'Abrir a Cantina', ir: 'Cantina' }] };
-      return { texto: maius(quandoDia(dia)) + (quandoDia(dia) === 'amanhã' ? ' (' + diaNome(dia).toLowerCase() + ')' : '') + ', ' + emSala(cant.curto) + ':\n• Carne: ' + em.carne[0] + '\n• Peixe: ' + em.peixe[0] + '\n• Vegetariano: ' + em.veg[0] + '\nCada refeição custa ' + eur(PRECO) + '.',
+      return { texto: pre + maius(quandoDia(dia)) + (quandoDia(dia) === 'amanhã' ? ' (' + diaNome(dia).toLowerCase() + ')' : '') + ', ' + emSala(cant.curto) + ':\n• Carne: ' + em.carne[0] + '\n• Peixe: ' + em.peixe[0] + '\n• Vegetariano: ' + em.veg[0] + '\nCada refeição custa ' + eur(PRECO) + '.',
         links: [{ rot: 'Reservar para ' + diaNome(dia).toLowerCase(), ir: 'Cantina', acao: 'chatDia:' + dia }] };
     }
     if (/reserv/.test(q)) {
@@ -2998,10 +3005,10 @@ const INTENCOES = [
     if (/servico|secretaria|balcao/.test(q)) return { texto: 'Os serviços da UÉ estão todos juntos no separador Campus, com a morada e o horário de cada um.', links: [{ rot: 'Ver serviços', ir: 'Servicos' }] };
     return null;
   }],
-  ['cartao', (q) => (/cartao/.test(q) ? { texto: 'O teu cartão digital está sempre contigo na app. Mostra-o na biblioteca e na cantina; funciona mesmo sem rede.', links: [{ rot: 'Abrir o cartão digital', ir: 'CartaoDigital' }] } : null)],
+  ['cartao', (q) => (/cartao/.test(q) && /perdi|perdeu|roubad|extravi|segunda via| 2 via/.test(q) ? { texto: 'Se perdeste o cartão físico, pede outro nos Serviços Académicos. Entretanto, o cartão digital da app serve na biblioteca e na cantina, mesmo sem rede.', links: [{ rot: 'Abrir o cartão digital', ir: 'CartaoDigital' }, { rot: 'Ver Serviços Académicos', ir: 'ServAcademicos' }] } : /cartao/.test(q) ? { texto: 'O teu cartão digital está sempre contigo na app. Mostra-o na biblioteca e na cantina; funciona mesmo sem rede.', links: [{ rot: 'Abrir o cartão digital', ir: 'CartaoDigital' }] } : null)],
   ['avisos', (q) => {
     if (!/aviso|notificac|novidade/.test(q)) return null;
-    if (/desligar|ligar|ativar|desativar|configurar|definic/.test(q)) return { texto: 'Escolhes que avisos recebes nas definições de notificações, no Perfil.', links: [{ rot: 'Abrir notificações', ir: 'Notificacoes' }] };
+    if (/desligar|ligar|ativar|desativar|configurar|definic|receber|silenciar/.test(q)) return { texto: 'Escolhes que avisos recebes nas definições de notificações, no Perfil.', links: [{ rot: 'Abrir notificações', ir: 'Notificacoes' }] };
     const por = E.avisos.filter((a) => !a.lido);
     if (!por.length) return { texto: 'Não tens avisos por ler.', links: [{ rot: 'Ver avisos', ir: 'Avisos' }] };
     return { texto: 'Tens ' + por.length + (por.length === 1 ? ' aviso' : ' avisos') + ' por ler:\n' + por.map((a) => '• ' + a.titulo).join('\n'), links: [{ rot: 'Ver avisos', ir: 'Avisos' }] };
@@ -3097,7 +3104,7 @@ const LUGARES_EN = [
   { chaves: ['dim', 'international office', 'mobility office'], texto: 'The International Relations and Mobility Office is in ' + DADOS_EN.textos.servDIMMorada + '.', ir: 'ServDIM', rot: 'See International and Mobility' },
   { chaves: ['it services', 'it office'], texto: 'IT Services are in ' + DADOS_EN.textos.servInfMorada + '.', ir: 'ServInformatica', rot: 'See IT Services' },
   { chaves: ['colegio dos leoes', 'leoes'], texto: 'Colégio dos Leões is the architecture and arts campus, outside the historic centre, ' + DADOS_EN.textos.leoesMin + ' min walk from the centre. You can also take city bus line ' + DADOS_EN.textos.leoesLinha + '.', ir: 'Leoes', rot: 'See Colégio dos Leões' },
-  { chaves: ['verney college', 'verney'], texto: 'Luís António Verney College is where most of your classes are.', ir: 'Servicos', rot: 'See the campus' },
+  { chaves: ['verney college', 'verney'], texto: 'Luís António Verney College is at Rua Romão Ramalho, 59, and it’s where most of your classes are.', ir: 'Servicos', rot: 'See the campus' },
   { chaves: ['canteen'], texto: 'The canteen closest to your classes is the Verney College canteen, a 2 min walk away.', ir: 'Cantina', rot: 'Open Canteen' },
 ];
 const GLOSS_EN = [
@@ -3127,6 +3134,7 @@ const INTENCOES_EN = [
   ['definicoes', (q) => {
     if (/text size|font size|bigger text|larger text|smaller text|bigger font|larger font/.test(q)) return { texto: 'You can change the text size in your Profile.', links: [{ rot: 'Change text size', ir: 'TamanhoTexto' }] };
     if (/language|portuguese|idioma|portugues/.test(q)) return { texto: 'You can change the app language in your Profile.', links: [{ rot: 'Open Profile', ir: 'Perfil' }] };
+    if (/dark mode|dark theme|night mode|contrast/.test(q)) return { texto: 'The app doesn’t have a dark mode yet. In your Profile you can change the text size and the language.', links: [{ rot: 'Open Profile', ir: 'Perfil' }] };
     return null;
   }],
   ['exportar-calendario', (q) => {
@@ -3178,11 +3186,21 @@ const INTENCOES_EN = [
     const desc = E.turnos.map((t) => t.nome + ' (' + t.dia + ', ' + t.ini + ' – ' + t.fim + ') ' + (t.vagas > 0 ? 'has ' + t.vagas + (t.vagas === 1 ? ' place' : ' places') : 'is full'));
     return { texto: 'Lab group registration for the 2nd semester is open until ' + DADOS.textos.inscricoesAte + '. In Industrial Automation, ' + juntarEN(desc) + '.', links: [{ rot: 'Register for a group', ir: 'Inscricao' }] };
   }],
+  ['docente', (q) => {
+    if (!/lecturer|professor|teacher|teaches| teach | prof |message|contact|talk to|speak to|office hours|email the/.test(q)) return null;
+    const uc = ucDeEN(q);
+    if (!uc) return { texto: 'Your lecturers this semester are:\n' + Object.keys(DADOS.ucs).map((id) => '• ' + UC(id).nome + ': ' + DOC(UC(id).docente).nome).join('\n'), links: [{ rot: 'Open Academic', ir: 'Academico' }] };
+    const id = UC(uc).docente, d = DOC(id);
+    let texto = 'The ' + UC(uc).nome + ' lecturer is ' + d.nome + '.';
+    if (d.atendimento) texto += ' Office hours are on Wednesday, ' + d.atendimento.replace(/\s*–\s*/, ' to ') + '.';
+    texto += id === 'ar' ? ' You can send a message through the app.' : ' You can find lecturers in the Academic tab.';
+    return { texto, links: [id === 'ar' ? { rot: 'Send a message', ir: 'Docente' } : { rot: 'Open Academic', ir: 'Academico' }] };
+  }],
   ['informatica', (q) => (/moodle|e mail|email|wifi|wi fi|eduroam|internet|password|it services|uni account|university account|forgot|login/.test(q) && !/ where (is|are) /.test(q) ?
     { texto: 'That’s for IT Services, in ' + DADOS.textos.servInfMorada + '. They handle your account and password, eduroam Wi-Fi, university e-mail and Moodle.',
       links: [{ rot: 'See IT Services', ir: 'ServInformatica' }] } : null)],
   ['notas', (q) => {
-    if (!(/ grade | grades | mark | marks |result|pauta|grade sheet|passed|failed/.test(q) || (/ average | gpa /.test(q) && !/queue/.test(q)))) return null;
+    if (!(/ grade | grades | mark | marks |result|pauta|grade sheet|passed|failed|how much did i get|what did i get| score /.test(q) || (/ average | gpa /.test(q) && !/queue/.test(q)))) return null;
     const uc = ucDeEN(q);
     if (/ average | gpa /.test(q) && !/pauta|sheet/.test(q) && !uc) {
       return { texto: 'Your course average is ' + DADOS.estudante.mediaCurso.toFixed(1) + ' out of 20, with ' + DADOS.estudante.ects + ' of ' + DADOS.estudante.ectsTotal + ' ECTS completed. The simulator shows your average with the grades you expect.',
@@ -3246,19 +3264,9 @@ const INTENCOES_EN = [
     if (l.sala) return { texto: l.texto + proximoNoLocalEN(l.sala), links: l.mapa ? [{ rot: 'Directions', ir: 'Mapa' }] : [{ rot: 'See timetable', ir: 'Horario' }] };
     return { texto: l.texto, links: [{ rot: l.rot, ir: l.ir }] };
   }],
-  ['docente', (q) => {
-    if (!/lecturer|professor|teacher| prof |message|contact|talk to|speak to|office hours|email the/.test(q)) return null;
-    const uc = ucDeEN(q);
-    if (!uc) return { texto: 'Your lecturers this semester are:\n' + Object.keys(DADOS.ucs).map((id) => '• ' + UC(id).nome + ': ' + DOC(UC(id).docente).nome).join('\n'), links: [{ rot: 'Open Academic', ir: 'Academico' }] };
-    const id = UC(uc).docente, d = DOC(id);
-    let texto = 'The ' + UC(uc).nome + ' lecturer is ' + d.nome + '.';
-    if (d.atendimento) texto += ' Office hours are on Wednesday, ' + d.atendimento.replace(/\s*–\s*/, ' to ') + '.';
-    texto += id === 'ar' ? ' You can send a message through the app.' : ' You can find lecturers in the Academic tab.';
-    return { texto, links: [id === 'ar' ? { rot: 'Send a message', ir: 'Docente' } : { rot: 'Open Academic', ir: 'Academico' }] };
-  }],
   ['aulas', (q) => {
     const uc = ucDeEN(q), dia = diaDeEN(q);
-    const comida = /eat|food|menu|lunch|dinner|dish|canteen|queue|meal|balance/.test(q);
+    const comida = /eat|food|menu|lunch|dinner|dish|canteen|queue|meal|balance|fish|meat|vegetarian|vegan|soup|dessert/.test(q);
     if (!(/ class| classes|lecture|timetable|schedule| room | rooms |cancel|changed|change |changes|moved/.test(q) || (dia && !comida && / (have|got|is there|are there|anything) /.test(q)) ||
       (uc && / (when|what time) (do i have|is|are) /.test(q)))) return null;
     const hojeD = DADOS.relogio.dia;
@@ -3305,7 +3313,7 @@ const INTENCOES_EN = [
   }],
   ['cantina', (q) => {
     const reservaSala = /book|reserve/.test(q) && / (room|rooms) /.test(q);
-    if (reservaSala || !/balance|canteen|lunch|dinner|meal|menu|dish|eat|food|ticket|queue|top up|topup|mb way|multibanco|money|book|reserve|booking/.test(q)) return null;
+    if (reservaSala || !/balance|canteen|lunch|dinner|meal|menu|dish|eat|food|fish|meat|vegetarian|vegan|soup|ticket|queue|top up|topup|mb way|multibanco|money|book|reserve|booking/.test(q)) return null;
     const k = /fonseca/.test(q) ? 'k2' : /mitra/.test(q) ? 'k3' : (DADOS.ementas[E.cantina.k] ? E.cantina.k : 'k1');
     const cant = DADOS.cantinas.find((c) => c.id === k);
     if (/top up|topup|mb way|multibanco|add money/.test(q)) return { texto: 'You can top up by MB WAY or with a Multibanco reference. Your balance is now ' + eur(E.saldo) + '.', links: [{ rot: 'Top up balance', ir: 'Carregar' }] };
@@ -3321,12 +3329,13 @@ const INTENCOES_EN = [
       if (!h) return { texto: 'I only have queue estimates from Tuesday to Friday.', links: [{ rot: 'Open Canteen', ir: 'Cantina' }] };
       return { texto: maius(quandoDiaEN(dia)) + ', at the ' + cant.curto + ', the time with the shortest queue should be ' + h + '.', links: [{ rot: 'Book for ' + diaNome(dia), ir: 'Cantina', acao: 'chatDia:' + dia }] };
     }
-    if (/menu|dish|eat|food|lunch|dinner|meal/.test(q) && !/book|reserve|booking/.test(q)) {
-      let dia = diaPedido;
+    if (/menu|dish|eat|food|lunch|dinner|meal|fish|meat|vegetarian|vegan|soup/.test(q) && !/book|reserve|booking/.test(q)) {
+      let dia = diaPedido, pre = '';
+      if (dia === DADOS.relogio.dia && !DADOS.ementas[k][dia]) { pre = 'Bookings for today are closed: they close at ' + DADOS.limiteReserva + ' on the day. '; dia = null; }
       if (!dia) dia = DADOS.ementas[k][DADOS.relogio.dia] ? DADOS.relogio.dia : ORDEM_DIAS[ORDEM_DIAS.indexOf(DADOS.relogio.dia) + 1];
       const em = dia && dia !== 'fds' && DADOS.ementas[k][dia];
       if (!em) return { texto: 'I only have this week’s menus from Tuesday to Friday.', links: [{ rot: 'Open Canteen', ir: 'Cantina' }] };
-      return { texto: maius(quandoDiaEN(dia)) + (quandoDiaEN(dia) === 'tomorrow' ? ' (' + diaNome(dia) + ')' : '') + ', at the ' + cant.curto + ':\n• Meat: ' + em.carne[0] + '\n• Fish: ' + em.peixe[0] + '\n• Vegetarian: ' + em.veg[0] + '\nEach meal costs ' + eur(PRECO) + '.',
+      return { texto: pre + maius(quandoDiaEN(dia)) + (quandoDiaEN(dia) === 'tomorrow' ? ' (' + diaNome(dia) + ')' : '') + ', at the ' + cant.curto + ':\n• Meat: ' + em.carne[0] + '\n• Fish: ' + em.peixe[0] + '\n• Vegetarian: ' + em.veg[0] + '\nEach meal costs ' + eur(PRECO) + '.',
         links: [{ rot: 'Book for ' + diaNome(dia), ir: 'Cantina', acao: 'chatDia:' + dia }] };
     }
     if (/book|reserve|booking/.test(q)) {
@@ -3348,7 +3357,7 @@ const INTENCOES_EN = [
     if (/service|office|desk/.test(q)) return { texto: 'All UÉ services are in the Campus tab, with each one’s address and opening hours.', links: [{ rot: 'See services', ir: 'Servicos' }] };
     return null;
   }],
-  ['cartao', (q) => (/ card /.test(q) ? { texto: 'Your digital card is always with you in the app. Show it at the library and the canteen; it works offline too.', links: [{ rot: 'Open digital card', ir: 'CartaoDigital' }] } : null)],
+  ['cartao', (q) => (/ card /.test(q) && /lost|lose|stolen|replace/.test(q) ? { texto: 'If you lost your physical card, ask Academic Services for a new one. Meanwhile, the digital card in the app works at the library and the canteen, even offline.', links: [{ rot: 'Open digital card', ir: 'CartaoDigital' }, { rot: 'See Academic Services', ir: 'ServAcademicos' }] } : / card /.test(q) ? { texto: 'Your digital card is always with you in the app. Show it at the library and the canteen; it works offline too.', links: [{ rot: 'Open digital card', ir: 'CartaoDigital' }] } : null)],
   ['avisos', (q) => {
     if (!/notice|notification|news|alert/.test(q)) return null;
     if (/turn off|turn on|switch|disable|enable|settings/.test(q)) return { texto: 'You choose which notices you get in the notification settings, in your Profile.', links: [{ rot: 'Open notifications', ir: 'Notificacoes' }] };
@@ -3762,6 +3771,13 @@ ecraEl.addEventListener('input', (e) => {
 let REG = LS.ler(CH_REG);
 if (!REG || !REG.tentativas) REG = { tentativas: [], eventos: [], sus: [], livre: { toques: 0, porEcra: {} }, participante: { codigo: 'P1', perfil: 'Caloiro/a', sessao: 'Piloto' } };
 const guardarReg = () => LS.gravar(CH_REG, REG);
+/* Resultados guardados depois da última vez que se descarregou ou copiou alguma coisa no painel. */
+function porDescarregar() {
+  const desde = REG.exportado ? Date.parse(REG.exportado) : 0;
+  return REG.tentativas.filter((t) => Date.parse(t.inicio) > desde).length + REG.sus.filter((x) => Date.parse(x.data) > desde).length;
+}
+function marcarExportado() { REG.exportado = new Date().toISOString(); guardarReg(); desenharPainel(); }
+window.addEventListener('beforeunload', (e) => { if (porDescarregar()) { e.preventDefault(); e.returnValue = ''; } });
 let TAREFA = null;
 
 const textoTarefa = (d) => (EN() && d.textoEN ? d.textoEN : d.texto);
@@ -3888,45 +3904,57 @@ function fecharSobre() { sobre.hidden = true; sobre.innerHTML = ''; }
 
 /* ------------------------------------------------------------ questionário SUS (versão portuguesa, Martins et al., 2015) */
 const SUS = [
-  'Acho que gostaria de utilizar este produto com frequência.',
-  'Considerei o produto mais complexo do que necessário.',
-  'Achei o produto fácil de utilizar.',
-  'Acho que necessitaria de ajuda de um técnico para conseguir utilizar este produto.',
-  'Considerei que as várias funcionalidades deste produto estavam bem integradas.',
-  'Achei que este produto tinha muitas inconsistências.',
-  'Suponho que a maioria das pessoas aprenderia a utilizar rapidamente este produto.',
-  'Considerei o produto muito complicado de utilizar.',
-  'Senti-me muito confiante a utilizar este produto.',
-  'Tive que aprender muito antes de conseguir utilizar este produto.',
+  'Acho que gostaria de utilizar a app AlunUÉ com frequência.',
+  'Considerei a aplicação desnecessariamente complexa.',
+  'Achei que a AlunUÉ foi fácil de utilizar.',
+  'Acho que precisaria de apoio técnico para conseguir usar esta app.',
+  'Considerei que as várias funcionalidades da app estavam bem integradas.',
+  'Achei que havia demasiada inconsistência nesta aplicação.',
+  'Imagino que a maioria dos estudantes aprenderá a usar a app rapidamente.',
+  'Considerei a aplicação muito incómoda de utilizar.',
+  'Senti-me muito confiante a utilizar a AlunUÉ.',
+  'Tive de aprender muitas coisas antes de conseguir utilizar a aplicação.',
 ];
 const SUS_EN = [
-  'I think that I would like to use this system frequently.',
-  'I found the system unnecessarily complex.',
-  'I thought the system was easy to use.',
-  'I think that I would need the support of a technical person to be able to use this system.',
-  'I found the various functions in this system were well integrated.',
-  'I thought there was too much inconsistency in this system.',
-  'I would imagine that most people would learn to use this system very quickly.',
-  'I found the system very cumbersome to use.',
-  'I felt very confident using the system.',
-  'I needed to learn a lot of things before I could get going with this system.',
+  'I think that I would like to use AlunUÉ frequently.',
+  'I found AlunUÉ unnecessarily complex.',
+  'I thought AlunUÉ was easy to use.',
+  'I think that I would need the support of a technical person to be able to use AlunUÉ.',
+  'I found the various functions in AlunUÉ were well integrated.',
+  'I thought there was too much inconsistency in AlunUÉ.',
+  'I would imagine that most students would learn to use AlunUÉ very quickly.',
+  'I found AlunUÉ very cumbersome to use.',
+  'I felt very confident using AlunUÉ.',
+  'I needed to learn a lot of things before I could get going with AlunUÉ.',
 ];
+/* Escala de adjetivos de Bangor, Kortum e Miller (2009): uma pergunta a seguir aos 10 itens. */
+const ADJ = ['Pior imaginável', 'Péssima', 'Fraca', 'Razoável', 'Boa', 'Excelente', 'Melhor imaginável'];
+const ADJ_EN = ['Worst imaginable', 'Awful', 'Poor', 'OK', 'Good', 'Excellent', 'Best imaginable'];
 const pontuacaoSUS = (r) => 2.5 * r.reduce((s, v, i) => s + (i % 2 === 0 ? v - 1 : 5 - v), 0);
 function abrirSUS() {
   if (TAREFA) terminarTarefa('Cancelada', true);
   const resp = new Array(10).fill(0);
+  let adj = -1;
   sobre.innerHTML = '<div class="sus"><header><h2>' + L('Questionário final', 'Final questionnaire') + '</h2><p>' +
-    L('Responde a cada afirmação sobre a app, de 1 (Discordo totalmente) a 5 (Concordo totalmente). Não há respostas certas nem erradas.',
-      'Rate each statement about the app from 1 (Strongly disagree) to 5 (Strongly agree). There are no right or wrong answers.') + '</p></header><ol>' +
+    L('Responde a cada afirmação sobre a app, de 1 (Discordo totalmente) a 5 (Concordo totalmente), e no fim dá uma classificação geral. Não há respostas certas nem erradas.',
+      'Rate each statement about the app from 1 (Strongly disagree) to 5 (Strongly agree), then give an overall rating. There are no right or wrong answers.') + '</p></header><ol>' +
     (EN() ? SUS_EN : SUS).map((q, i) => '<li data-i="' + i + '"><p>' + (i + 1) + '. ' + q + '</p><div class="escala" role="radiogroup" aria-label="' + L('Afirmação ', 'Statement ') + (i + 1) + '">' +
       [1, 2, 3, 4, 5].map((v) => '<button type="button" aria-pressed="false" data-v="' + v + '">' + v + '</button>').join('') +
       '</div><div class="extremos"><span>' + L('Discordo totalmente', 'Strongly disagree') + '</span><span>' + L('Concordo totalmente', 'Strongly agree') + '</span></div></li>').join('') +
+    '<li data-i="adj"><p>11. ' + L('No geral, como classificas a facilidade de utilização da AlunUÉ?', 'Overall, I would rate the user-friendliness of AlunUÉ as:') + '</p>' +
+    '<div class="adj" role="radiogroup" aria-label="' + L('Classificação geral', 'Overall rating') + '">' +
+    (EN() ? ADJ_EN : ADJ).map((a, i) => '<button type="button" aria-pressed="false" data-adj="' + i + '">' + a + '</button>').join('') + '</div></li>' +
     '</ol><footer><span data-sus="aviso"></span><button type="button" class="sb-botao" data-sb="enviar-sus">' + L('Enviar respostas', 'Send answers') + '</button></footer></div>';
   sobre.hidden = false;
   sobre.onclick = (e) => {
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.dataset.v) {
+    if (b.dataset.adj) {
+      adj = Number(b.dataset.adj);
+      const li = b.closest('li');
+      $$('button', li).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      li.classList.remove('falta');
+    } else if (b.dataset.v) {
       const li = b.closest('li');
       const i = Number(li.dataset.i);
       resp[i] = Number(b.dataset.v);
@@ -3934,16 +3962,17 @@ function abrirSUS() {
       li.classList.remove('falta');
     } else if (b.dataset.sb === 'enviar-sus') {
       const falta = resp.map((v, i) => (v ? -1 : i)).filter((i) => i >= 0);
+      if (adj < 0) falta.push('adj');
       if (falta.length) {
         falta.forEach((i) => $('li[data-i="' + i + '"]', sobre).classList.add('falta'));
-        $('[data-sus="aviso"]', sobre).textContent = L('Falta responder a ' + falta.length + (falta.length === 1 ? ' afirmação.' : ' afirmações.'),
-          falta.length + (falta.length === 1 ? ' statement still to answer.' : ' statements still to answer.'));
+        $('[data-sus="aviso"]', sobre).textContent = L('Falta responder a ' + falta.length + (falta.length === 1 ? ' pergunta.' : ' perguntas.'),
+          falta.length + (falta.length === 1 ? ' question still to answer.' : ' questions still to answer.'));
         $('li[data-i="' + falta[0] + '"]', sobre).scrollIntoView({ block: 'center', behavior: 'smooth' });
         return;
       }
       const p = REG.participante;
       REG.sus.push({ participante: p.codigo, perfil: p.perfil, sessao: p.sessao, dispositivo: DISPOSITIVOS[VERSAO.disp].nome, idioma: VERSAO.lang.toUpperCase(),
-        respostas: resp.slice(), pontuacao: pontuacaoSUS(resp), data: new Date().toISOString() });
+        respostas: resp.slice(), pontuacao: pontuacaoSUS(resp), adjetivo: ADJ[adj], data: new Date().toISOString() });
       guardarReg();
       sobre.innerHTML = '<div class="sb-centro"><div class="sb-icone" aria-hidden="true">✓</div><h2>' + L('Obrigado!', 'Thank you!') + '</h2><p>' + L('As tuas respostas ficaram guardadas. ', 'Your answers have been saved. ') + entregaTxt() + '</p><button type="button" class="sb-botao sec" data-sb="fechar">' + L('Fechar', 'Close') + '</button></div>';
       desenharPainel();
@@ -3967,8 +3996,8 @@ function csvTentativas() {
     t.toques <= 3 ? 'sim' : 'não', t.vazios, t.voltar, t.desvios, t.caminho, t.inicio, t.notas])));
 }
 function csvSUS() {
-  const cab = ['participante', 'perfil', 'sessao', 'dispositivo', 'idioma'].concat(SUS.map((q, i) => 'item' + (i + 1)), ['pontuacao', 'data']);
-  return csv([cab].concat(REG.sus.map((s) => [s.participante, s.perfil, s.sessao, s.dispositivo || 'Telemóvel', s.idioma || 'PT'].concat(s.respostas, [num(s.pontuacao), s.data]))));
+  const cab = ['participante', 'perfil', 'sessao', 'dispositivo', 'idioma'].concat(SUS.map((q, i) => 'item' + (i + 1)), ['pontuacao', 'adjetivo_bangor', 'data']);
+  return csv([cab].concat(REG.sus.map((s) => [s.participante, s.perfil, s.sessao, s.dispositivo || 'Telemóvel', s.idioma || 'PT'].concat(s.respostas, [num(s.pontuacao), s.adjetivo || '', s.data]))));
 }
 function csvEventos() {
   const cab = ['tentativa', 'versao', 'ms_desde_inicio', 'tipo', 'ecra', 'alvo', 'interativo', 'x', 'y', 'de', 'para', 'data_hora'];
@@ -3994,7 +4023,7 @@ function mostrarTexto(texto) {
 
 /* ------------------------------------------------------------ resumo */
 const mediana = (a) => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y); const m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
-const fmt1 = (x) => (x == null ? '—' : virg(Math.round(x * 10) / 10));
+const fmt1 = (x) => (x == null ? '—' : String(Math.round(x * 10) / 10).replace('.', ',')); /* o painel está sempre em português */
 function resumo(sessao) {
   const ts = REG.tentativas.filter((t) => !sessao || t.sessao === sessao);
   return TAREFAS.map((d) => {
@@ -4056,13 +4085,16 @@ function desenharPainel() {
       '<div class="pm-linha" style="margin-top:6px"><button type="button" class="pm-b" data-pm="guardar-notas">Guardar notas</button><button type="button" class="pm-b mau" data-pm="apagar-ultima">Apagar esta tentativa</button></div></section>';
   }
   h += '<section class="pm-sec"><h3>Questionário SUS</h3><div class="pm-linha"><button type="button" class="pm-b pri" data-pm="sus">Abrir o SUS na app</button>' +
-    '<span>' + susSessao.length + ' resposta(s) nesta sessão' + (susMedia != null ? ' · média <b>' + fmt1(susMedia) + '</b> (meta ≥ 65)' : '') + '</span></div>' +
-    (susSessao.length ? '<table class="pm-tabela" style="margin-top:8px"><tr><th>Participante</th><th>Perfil</th><th class="n">SUS</th></tr>' +
-      susSessao.map((s) => '<tr><td>' + esc(s.participante) + '</td><td>' + esc(s.perfil) + '</td><td class="n">' + fmt1(s.pontuacao) + '</td></tr>').join('') + '</table>' : '') + '</section>';
+    '<span>' + susSessao.length + ' resposta(s) nesta sessão' + (susMedia != null ? ' · média <b>' + fmt1(susMedia) + '</b> <span class="' + (susMedia >= 65 ? 'pm-meta-ok' : 'pm-meta-nao') + '">(cadeira ≥ 65)</span> <span class="' + (susMedia >= 68 ? 'pm-meta-ok' : 'pm-meta-nao') + '">(grupo ≥ 68)</span>' : '') + '</span></div>' +
+    (susSessao.length ? '<table class="pm-tabela" style="margin-top:8px"><tr><th>Participante</th><th>Perfil</th><th class="n">SUS</th><th>Classificação</th></tr>' +
+      susSessao.map((s) => '<tr><td>' + esc(s.participante) + '</td><td>' + esc(s.perfil) + '</td><td class="n">' + fmt1(s.pontuacao) + '</td><td>' + esc(s.adjetivo || '—') + '</td></tr>').join('') + '</table>' : '') + '</section>';
+  const pend = porDescarregar();
+  if (pend) h += '<div class="pm-alerta" role="status"><b>' + pend + (pend === 1 ? ' resultado ainda não foi descarregado.' : ' resultados ainda não foram descarregados.') + '</b> Eles só existem neste navegador: descarrega os CSV (em baixo) antes de fechares a página.</div>';
+  else if (REG.exportado && (REG.tentativas.length || REG.sus.length)) h += '<p class="pm-nota pm-ok">Tudo descarregado às ' + new Date(REG.exportado).toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' }) + '.</p>';
   h += '<section class="pm-sec"><h3>Resultados da sessão «' + esc(p.sessao) + '»</h3><table class="pm-tabela"><tr><th>Tarefa</th><th class="n">N</th><th class="n">Concl.</th><th class="n">+ajuda</th><th class="n">Toques</th><th class="n">≤3</th><th class="n">Tempo</th></tr>' +
     res.map((r) => '<tr><td>' + r.d.id + ' (' + r.d.hta + ')</td><td class="n">' + r.n + '</td><td class="n">' + (r.taxa == null ? '—' : Math.round(r.taxa) + '%') + '</td><td class="n">' + (r.taxaAjuda == null ? '—' : Math.round(r.taxaAjuda) + '%') +
       '</td><td class="n">' + fmt1(r.toques) + '</td><td class="n">' + (r.dentro == null ? '—' : Math.round(r.dentro) + '%') + '</td><td class="n">' + (r.tempo == null ? '—' : fmt1(r.tempo) + ' s') + '</td></tr>').join('') +
-    '</table><p class="pm-nota">Metas da Fase 3: conclusão ≥ 95 %, ≤ 3 toques por tarefa, SUS ≥ 65. «Concl.» conta só os sucessos sem ajuda; o tempo é a mediana.</p>' +
+    '</table><p class="pm-nota">Metas da Fase 3: conclusão ≥ 95 %, ≤ 3 toques por tarefa, SUS ≥ 65 (o grupo propôs ≥ 68 na Fase 2). «Concl.» conta só os sucessos sem ajuda; o tempo é a mediana.</p>' +
     '<div class="pm-linha" style="margin-top:8px"><button type="button" class="pm-b" data-pm="csv-t">Tentativas (CSV)</button><button type="button" class="pm-b" data-pm="csv-s">SUS (CSV)</button><button type="button" class="pm-b" data-pm="csv-e">Toques (CSV)</button><button type="button" class="pm-b" data-pm="json">Tudo (JSON)</button></div>' +
     '<div class="pm-linha" style="margin-top:6px"><button type="button" class="pm-b" data-pm="ver-t">Copiar tentativas</button><button type="button" class="pm-b" data-pm="ver-s">Copiar SUS</button></div>' +
     '<textarea class="pm-saida" data-pm="saida" readonly hidden></textarea>' +
@@ -4097,12 +4129,12 @@ painel.addEventListener('click', (e) => {
   else if (a === 'guardar-notas') { const u = REG.tentativas[REG.tentativas.length - 1]; if (u) { u.notas = $('[data-pm="notas"]', painel).value; guardarReg(); toastPainel(b, 'Guardado'); } }
   else if (a === 'apagar-ultima') { REG.tentativas.pop(); guardarReg(); desenharPainel(); }
   else if (a === 'sus') { abrirSUS(); if (ehTelemovel()) fecharPainel(); }
-  else if (a === 'csv-t') descarregar('AlunUE_tentativas.csv', csvTentativas());
-  else if (a === 'csv-s') descarregar('AlunUE_SUS.csv', csvSUS());
-  else if (a === 'csv-e') descarregar('AlunUE_toques.csv', csvEventos());
-  else if (a === 'json') descarregar('AlunUE_resultados.json', JSON.stringify(REG, null, 2), 'application/json');
-  else if (a === 'ver-t') mostrarTexto(csvTentativas().replace(/^\ufeff/, ''));
-  else if (a === 'ver-s') mostrarTexto(csvSUS().replace(/^\ufeff/, ''));
+  else if (a === 'csv-t') { descarregar('AlunUE_tentativas.csv', csvTentativas()); marcarExportado(); }
+  else if (a === 'csv-s') { descarregar('AlunUE_SUS.csv', csvSUS()); marcarExportado(); }
+  else if (a === 'csv-e') { descarregar('AlunUE_toques.csv', csvEventos()); marcarExportado(); }
+  else if (a === 'json') { descarregar('AlunUE_resultados.json', JSON.stringify(REG, null, 2), 'application/json'); marcarExportado(); }
+  else if (a === 'ver-t') { mostrarTexto(csvTentativas().replace(/^\ufeff/, '')); marcarExportado(); }
+  else if (a === 'ver-s') { mostrarTexto(csvSUS().replace(/^\ufeff/, '')); marcarExportado(); }
   else if (a === 'repor') { const tam = E.pref.tamanho; E = estadoNovo(); E.pref.tamanho = tam; E.sessao.entrou = true; E.sessao.boasVindas = true; ir('Main', { manter: true }); desenharPainel(); }
   else if (a === 'falha') { E.carreg.falhar = !E.carreg.falhar; guardar(); desenharPainel(); }
   else if (a === 'ir') { const n = $('[data-pm="ecra"]', painel).value; ir(n); if (ehTelemovel()) fecharPainel(); }
