@@ -2075,7 +2075,7 @@ const V = {
   aval: (id, campo) => { const a = DADOS.avaliacoes.find((x) => x.id === id); return campo === 'dias' ? diasAte(a.data) : campo === 'data' ? dataCurta(a.data) : a.hora; },
   msgEnviadaTexto: () => { const m = E.msgEnviada; return m ? DOC(m.docente).nome + ' recebeu a tua mensagem «' + m.assunto + '».' : 'Ainda não enviaste nenhuma mensagem nesta sessão.'; },
   erroMensagem: () => E.erroMensagem,
-  turnoChoqueCurto: () => { const t = turnoEscolhido(); const c = t && choque(t); return c ? 'Choca com ' + c.uc + ' (' + c.dia.toLowerCase() + ', ' + c.ini + ')' : 'Não choca com o teu horário do 2.º semestre'; },
+  turnoChoqueCurto: () => { const maus = E.turnos.filter((t) => t.vagas > 0 && choque(t)).map((t) => t.nome); return maus.length ? maus.join(' e ') + (maus.length > 1 ? ' chocam' : ' choca') + ' com o teu horário do 2.º semestre' : 'Os turnos com vagas não chocam com o teu horário do 2.º semestre'; },
   turnoNome: () => turnoEscolhido().nome,
   turnoQuando: () => { const t = turnoEscolhido(); return t.dia + ', ' + t.ini + ' – ' + t.fim; },
   turnoOnde: () => { const t = turnoEscolhido(); return t.sala + ' · ' + t.edif; },
@@ -2145,7 +2145,7 @@ const V_EN = {
   acadPropSub: () => { const p = proxPrestacao(); return p ? 'Next instalment: ' + dataLonga(p.prazo) : 'This year’s fees are paid'; },
   pautaTu: () => 'You · ' + DADOS.estudante.numero,
   msgEnviadaTexto: () => { const m = E.msgEnviada; return m ? DOC(m.docente).nome + ' received your message “' + m.assunto + '”.' : 'You have not sent any message in this session yet.'; },
-  turnoChoqueCurto: () => { const t = turnoEscolhido(); const c = t && choque(t); return c ? 'Clashes with ' + c.uc + ' (' + c.dia + ', ' + c.ini + ')' : 'No clash with your 2nd semester timetable'; },
+  turnoChoqueCurto: () => { const maus = E.turnos.filter((t) => t.vagas > 0 && choque(t)).map((t) => t.nome); return maus.length ? maus.join(' and ') + (maus.length > 1 ? ' clash' : ' clashes') + ' with your 2nd semester timetable' : 'The groups with places don’t clash with your 2nd semester timetable'; },
   inscricaoOKTexto: () => { const t = E.turnos.find((x) => x.id === E.inscricao) || turnoEscolhido(); return 'Industrial Automation ' + t.nome + ' · ' + t.dia + ', ' + t.ini + ' – ' + t.fim + ' · ' + t.sala; },
   propPago: () => eur(pagoPropinas()) + ' paid',
   propTotal: () => 'of ' + eur(totalPropinas()),
@@ -3821,7 +3821,7 @@ const TAREFAS = [
     resposta: 'Anfiteatro 2, Col. Verney. Termina sozinha quando abre «Como chegar» (ecrã do mapa).' },
   { id: '2', hta: 'T2', textoEN: 'You have classes this afternoon. Are there any changes?', texto: 'Hoje tens aulas à tarde. Há alguma alteração?', minimo: 0,
     esperados: ['Main', 'Assistente', 'Alteracao', 'AulaCancelada', 'Horario', 'Avisos'], sucesso: null,
-    resposta: 'Eletrónica (14:00) mudou para o Anfiteatro 2 e Sistemas de Controlo (16:30) foi cancelada. Marca tu o resultado quando ele responder.' },
+    resposta: 'Eletrónica (14:00) mudou para o Anfiteatro 2 e Sistemas de Controlo (16:30) foi cancelada. Só conta como concluída se referir as duas. Marca tu o resultado assim que responder.' },
   { id: '3', hta: 'T3', textoEN: 'Add your timetable and assessment dates to Google Calendar.', texto: 'Passa o teu horário e as datas das avaliações para o Google Calendar.', minimo: 3,
     esperados: ['Main', 'Assistente', 'Horario', 'Exportar', 'Exportado', 'Calendario'],
     sucesso: () => E.exportacoes.some((x) => x.destino === 'd1' && x.aulas && x.aval),
@@ -3908,7 +3908,7 @@ function terminarTarefa(resultado, silencioso) {
   if (!TAREFA) return;
   const T = TAREFA;
   TAREFA = null;
-  const dur = (Date.now() - T.inicio) / 1000;
+  const dur = ((T.parado || Date.now()) - T.inicio) / 1000;
   if (resultado !== 'Cancelada') {
     REG.tentativas.push({
       id: T.id, participante: T.participante.codigo, perfil: T.participante.perfil, sessao: T.participante.sessao,
@@ -4028,7 +4028,7 @@ const num = (x) => (typeof x === 'number' ? String(x).replace('.', ',') : x);
 function csvTentativas() {
   const cab = ['tentativa', 'participante', 'perfil', 'sessao', 'dispositivo', 'idioma', 'tarefa', 'hta', 'resultado', 'tempo_s', 'toques', 'toques_minimos', 'meta_3_toques', 'toques_vazios', 'voltar', 'desvios', 'caminho', 'inicio', 'notas'];
   return csv([cab].concat(REG.tentativas.map((t) => [t.id || '', t.participante, t.perfil, t.sessao, t.dispositivo || 'Telemóvel', t.idioma || 'PT', t.tarefa, t.hta, t.resultado, num(t.duracao), t.toques, t.minimo,
-    t.toques <= 3 ? 'sim' : 'não', t.vazios, t.voltar, t.desvios, t.caminho, t.inicio, t.notas])));
+    dentroDos3(t) ? 'sim' : 'não', t.vazios, t.voltar, t.desvios, t.caminho, t.inicio, t.notas])));
 }
 function csvSUS() {
   const cab = ['participante', 'perfil', 'sessao', 'dispositivo', 'idioma'].concat(SUS.map((q, i) => 'item' + (i + 1)), ['pontuacao', 'adjetivo_bangor', 'data']);
@@ -4061,6 +4061,8 @@ function mostrarTexto(texto) {
 /* ------------------------------------------------------------ resumo */
 const mediana = (a) => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y); const m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const fmt1 = (x) => (x == null ? '—' : String(Math.round(x * 10) / 10).replace('.', ',')); /* o painel está sempre em português */
+/* Cumpre a regra dos 3 toques quem conclui a tarefa em 3 toques ou menos; uma desistência não conta. */
+const dentroDos3 = (t) => t.resultado !== 'Não concluída' && t.toques <= 3;
 function resumo(sessao) {
   const ts = REG.tentativas.filter((t) => !sessao || t.sessao === sessao);
   return TAREFAS.map((d) => {
@@ -4068,16 +4070,21 @@ function resumo(sessao) {
     const n = lista.length;
     const ok = lista.filter((t) => t.resultado === 'Sucesso').length;
     const ajuda = lista.filter((t) => t.resultado === 'Sucesso com ajuda').length;
-    const dentro = lista.filter((t) => t.toques <= 3).length;
+    const dentro = lista.filter(dentroDos3).length;
     return { d, n, taxa: n ? ok / n * 100 : null, taxaAjuda: n ? (ok + ajuda) / n * 100 : null,
-      toques: n ? lista.reduce((s, t) => s + t.toques, 0) / n : null, dentro: n ? dentro / n * 100 : null, tempo: mediana(lista.map((t) => t.duracao)) };
+      toques: mediana(lista.map((t) => t.toques)), dentro: n ? dentro / n * 100 : null, tempo: mediana(lista.map((t) => t.duracao)) };
   });
 }
 
 /* ------------------------------------------------------------ painel do moderador */
 const ehTelemovel = () => window.matchMedia('(max-width: 560px), (pointer: coarse) and (max-width: 900px)').matches;
-function abrirPainel() { painel.hidden = false; $('#botao-painel').hidden = true; desenharPainel(); ajustar(); }
-function fecharPainel() { painel.hidden = true; $('#botao-painel').hidden = false; ajustar(); }
+/* No telemóvel o painel tapa a app. Ao abri-lo a meio de uma tarefa, o tempo pára no momento em que o moderador
+   pousa o dedo, para não contar os segundos que demora a abrir o painel e a marcar o resultado. */
+function abrirPainel(desde) {
+  if (TAREFA && painel.hidden && ehTelemovel()) TAREFA.parado = typeof desde === 'number' ? desde : Date.now();
+  painel.hidden = false; $('#botao-painel').hidden = true; desenharPainel(); ajustar();
+}
+function fecharPainel() { if (TAREFA) TAREFA.parado = 0; painel.hidden = true; $('#botao-painel').hidden = false; ajustar(); }
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const PERFIS = ['Caloiro/a', 'Trabalhador/a-estudante', 'Estudante estrangeiro/a', 'Estudante de mobilidade (Erasmus)', 'Estudante deslocado/a diário/a', 'Outro'];
 
@@ -4131,7 +4138,7 @@ function desenharPainel() {
   h += '<section class="pm-sec"><h3>Resultados da sessão «' + esc(p.sessao) + '»</h3><table class="pm-tabela"><tr><th>Tarefa</th><th class="n">N</th><th class="n">Concl.</th><th class="n">+ajuda</th><th class="n">Toques</th><th class="n">≤3</th><th class="n">Tempo</th></tr>' +
     res.map((r) => '<tr><td>' + r.d.id + ' (' + r.d.hta + ')</td><td class="n">' + r.n + '</td><td class="n">' + (r.taxa == null ? '—' : Math.round(r.taxa) + '%') + '</td><td class="n">' + (r.taxaAjuda == null ? '—' : Math.round(r.taxaAjuda) + '%') +
       '</td><td class="n">' + fmt1(r.toques) + '</td><td class="n">' + (r.dentro == null ? '—' : Math.round(r.dentro) + '%') + '</td><td class="n">' + (r.tempo == null ? '—' : fmt1(r.tempo) + ' s') + '</td></tr>').join('') +
-    '</table><p class="pm-nota">Metas da Fase 3: conclusão ≥ 95 %, ≤ 3 toques por tarefa, SUS ≥ 65 (o grupo propôs ≥ 68 na Fase 2). «Concl.» conta só os sucessos sem ajuda; o tempo é a mediana.</p>' +
+    '</table><p class="pm-nota">Metas da Fase 3: conclusão ≥ 95 %, ≤ 3 toques por tarefa, SUS ≥ 65 (o grupo propôs ≥ 68 na Fase 2). «Concl.» conta só os sucessos sem ajuda; «≤3» conta as tarefas concluídas em 3 toques ou menos; os toques e o tempo são medianas.</p>' +
     '<div class="pm-linha" style="margin-top:8px"><button type="button" class="pm-b" data-pm="csv-t">Tentativas (CSV)</button><button type="button" class="pm-b" data-pm="csv-s">SUS (CSV)</button><button type="button" class="pm-b" data-pm="csv-e">Eventos (CSV)</button><button type="button" class="pm-b" data-pm="json">Tudo (JSON)</button></div>' +
     '<div class="pm-linha" style="margin-top:6px"><button type="button" class="pm-b" data-pm="ver-t">Copiar tentativas</button><button type="button" class="pm-b" data-pm="ver-s">Copiar SUS</button></div>' +
     '<textarea class="pm-saida" data-pm="saida" readonly hidden></textarea>' +
@@ -4148,7 +4155,7 @@ function desenharPainel() {
 function desenharPainelVivo() {
   if (!TAREFA || painel.hidden) return;
   const t = $('[data-pm="tempo"]', painel), q = $('[data-pm="toques"]', painel), d = $('[data-pm="desvios"]', painel);
-  if (t) t.textContent = Math.round((Date.now() - TAREFA.inicio) / 1000) + ' s';
+  if (t) t.textContent = Math.round(((TAREFA.parado || Date.now()) - TAREFA.inicio) / 1000) + ' s';
   if (q) q.textContent = TAREFA.toques;
   if (d) d.textContent = TAREFA.desvios;
 }
@@ -4201,7 +4208,7 @@ $('#botao-painel').addEventListener('click', abrirPainel);
 (function toqueLongo() {
   const barra = $('#barra-topo');
   let tm = null;
-  barra.addEventListener('pointerdown', (e) => { e.preventDefault(); tm = setTimeout(abrirPainel, 700); });
+  barra.addEventListener('pointerdown', (e) => { e.preventDefault(); const t0 = Date.now(); tm = setTimeout(() => abrirPainel(t0), 700); });
   ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => barra.addEventListener(ev, () => clearTimeout(tm)));
   barra.addEventListener('contextmenu', (e) => e.preventDefault());
 })();
