@@ -128,7 +128,7 @@ body { margin: 0; background: #E4E1D8; font-family: Inter, system-ui, -apple-sys
 @media (prefers-reduced-motion: reduce) { .chat-ponto { animation: none; opacity: 0.6; } }
 
 /* barra de estado (relógio simulado); um toque longo abre o painel do moderador */
-#barra-topo { position: absolute; left: 0; right: 0; top: 0; height: 16px; z-index: 6; display: flex; align-items: center; justify-content: space-between; padding: 0 30px; box-sizing: border-box; font-size: 11px; font-weight: 600; color: #16201C; user-select: none; -webkit-user-select: none; touch-action: none; }
+#barra-topo { position: absolute; left: 0; right: 0; top: 0; height: 16px; z-index: 26; display: flex; align-items: center; justify-content: space-between; padding: 0 30px; box-sizing: border-box; font-size: 11px; font-weight: 600; color: #16201C; user-select: none; -webkit-user-select: none; touch-action: none; }
 #barra-topo .bt-icones { display: flex; gap: 2px; align-items: flex-end; }
 #barra-topo .bt-icones i { display: block; width: 3px; background: #16201C; border-radius: 1px; }
 #barra-topo .bt-icones i:nth-child(1) { height: 4px; } #barra-topo .bt-icones i:nth-child(2) { height: 6px; } #barra-topo .bt-icones i:nth-child(3) { height: 8px; }
@@ -210,6 +210,21 @@ body { margin: 0; background: #E4E1D8; font-family: Inter, system-ui, -apple-sys
 .pm-saida { width: 100%; min-height: 140px; font: 12px ui-monospace, Menlo, monospace !important; }
 .pm-vazio { color: #55605B; font-style: italic; }
 
+/* num iPad a sério a app ocupa o ecrã todo, sem moldura; o painel abre-se com o dedo no topo */
+body.cheio { overflow: hidden; }
+body.cheio #palco { padding: 0; gap: 0; }
+body.cheio #telemovel { border-radius: 0 !important; box-shadow: none !important; }
+body.cheio #painel { border-radius: 0; }
+body.cheio #barra-topo { height: 20px; color: transparent; }
+body.cheio #barra-topo .bt-icones { display: none; }
+#virar { display: none; }
+@media (pointer: coarse) { #botao-painel { display: none !important; } }
+@media (pointer: coarse) and (orientation: portrait) {
+  body.cheio #virar { display: block; position: fixed; left: 24px; right: 24px; bottom: 32px; margin: 0; text-align: center; font-size: 16px; color: #55605B; }
+}
+/* no computador, o botão fica pequeno durante as tarefas e quando não cabe ao lado da app */
+body.pm-curto #botao-painel { right: 4px; bottom: 4px; width: 44px; height: 44px; min-height: 0; padding: 0; overflow: hidden; color: transparent; }
+body.pm-curto #botao-painel::before { content: '☰'; color: #FFFFFF; font-size: 18px; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
 @media (max-width: 920px) and (min-width: 561px) and (pointer: fine) {
   #botao-painel { top: 12px; left: 12px; right: auto; bottom: auto; width: 44px; height: 44px; min-height: 0; padding: 0; overflow: hidden; color: transparent; }
   #botao-painel::before { content: '☰'; color: #FFFFFF; font-size: 18px; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
@@ -254,14 +269,15 @@ body:not([data-disp="tel"]) #sobre > .sus { height: calc(100% - 64px); }
   <div id="moldura">
     <div id="telemovel">
       <div id="ecra"></div>
-      <div id="barra-topo" title="Moderador: mantém o dedo aqui para abrir o painel"><span id="hora-barra"></span><span class="bt-icones" aria-hidden="true"><i></i><i></i><i></i><b></b></span></div>
+      <div id="barra-topo"><span id="hora-barra"></span><span class="bt-icones" aria-hidden="true"><i></i><i></i><i></i><b></b></span></div>
       <div id="toast" role="status" aria-live="polite"></div>
       <div id="sobre" hidden></div>
     </div>
   </div>
   <aside id="painel" aria-label="Painel do moderador" hidden></aside>
 </div>
-<button id="botao-painel" type="button">Painel do moderador</button>
+<p id="virar">Vira o iPad para a horizontal, para veres a app maior.</p>
+<button id="botao-painel" type="button" title="Painel do moderador (Ctrl+M)">Painel do moderador</button>
 <div hidden id="modelos">
 <template id="f-msg-en"><section style="flex: none; background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; justify-content: space-between; align-items: center"><strong style="font-size: 15px">Question about report 1</strong><span style="flex: none; align-self: center; font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 8px; background: #FBEFF1; color: #9E1C33">Answered</span></div>
@@ -1873,8 +1889,11 @@ const CH_VERSAO = 'alunue-f3-versao';
    O telemóvel em PT está nesta página; as outras cinco versões (telemóvel EN, iPad e Mac em PT e EN)
    vêm dos ficheiros «v-…», carregados só quando o moderador as escolhe. */
 const DISPOSITIVOS = { tel: { nome: 'Telemóvel', w: 390, h: 844 }, tab: { nome: 'iPad', w: 1180, h: 820 }, pc: { nome: 'Mac', w: 1440, h: 900 } };
+/* Sem uma escolha guardada, a app abre na versão do dispositivo onde está: telemóvel, iPad ou computador. */
+const ehToque = () => window.matchMedia('(pointer: coarse)').matches;
+const dispDaqui = () => (ehToque() ? (Math.min(screen.width, screen.height) >= 700 ? 'tab' : 'tel') : (window.innerWidth >= 920 ? 'pc' : 'tel'));
 let VERSAO = LS.ler(CH_VERSAO);
-if (!VERSAO || !DISPOSITIVOS[VERSAO.disp] || !['pt', 'en'].includes(VERSAO.lang)) VERSAO = { disp: 'tel', lang: 'pt' };
+if (!VERSAO || !DISPOSITIVOS[VERSAO.disp] || !['pt', 'en'].includes(VERSAO.lang)) VERSAO = { disp: dispDaqui(), lang: 'pt' };
 const pacoteDe = (v) => (v.disp === 'tel' ? '' : v.disp) + (v.lang === 'en' ? (v.disp === 'tel' ? 'en' : '-en') : '');
 const sufixo = () => { const p = pacoteDe(VERSAO); return p ? '-' + p : ''; };
 const modelo = (nome) => document.getElementById('t-' + nome + sufixo());
@@ -3882,6 +3901,7 @@ ecraEl.addEventListener('pointerup', (e) => {
   REG.livre.toques += 1;
   REG.livre.porEcra[ini.ecra] = (REG.livre.porEcra[ini.ecra] || 0) + 1;
   if (TAREFA) {
+    TAREFA.parado = 0;
     TAREFA.toques += 1;
     if (!interativo) TAREFA.vazios += 1;
     if (/^(voltar|back)\b/i.test(rot)) TAREFA.voltar += 1;
@@ -3901,8 +3921,7 @@ function iniciarTarefa(id) {
   TAREFA = { id: 'A' + Date.now().toString(36), def, inicio: Date.now(), toques: 0, vazios: 0, voltar: 0, desvios: 0, caminho: ['Main'],
     participante: Object.assign({}, REG.participante), versao: Object.assign({}, VERSAO) };
   registar('inicio', { tarefa: def.id });
-  if (ehTelemovel()) fecharPainel();
-  desenharPainel();
+  fecharPainel();
 }
 function terminarTarefa(resultado, silencioso) {
   if (!TAREFA) return;
@@ -3922,6 +3941,7 @@ function terminarTarefa(resultado, silencioso) {
   guardarReg();
   if (!silencioso && resultado === 'Sucesso') mostrarConcluida();
   desenharPainel();
+  ajustar();
 }
 function verificarTarefa() {
   if (TAREFA && TAREFA.def.sucesso && TAREFA.def.sucesso()) terminarTarefa('Sucesso');
@@ -4078,13 +4098,15 @@ function resumo(sessao) {
 
 /* ------------------------------------------------------------ painel do moderador */
 const ehTelemovel = () => window.matchMedia('(max-width: 560px), (pointer: coarse) and (max-width: 900px)').matches;
-/* No telemóvel o painel tapa a app. Ao abri-lo a meio de uma tarefa, o tempo pára no momento em que o moderador
-   pousa o dedo, para não contar os segundos que demora a abrir o painel e a marcar o resultado. */
+/* O painel fecha-se quando a tarefa começa, para o participante não ver a resposta esperada. Ao abri-lo a meio da
+   tarefa, o tempo pára nesse momento (num ecrã tátil, quando o moderador pousa o dedo), para não contar os segundos
+   que demora a marcar o resultado. Se o painel se fechar, ou se o participante continuar, o tempo volta a contar. */
 function abrirPainel(desde) {
-  if (TAREFA && painel.hidden && ehTelemovel()) TAREFA.parado = typeof desde === 'number' ? desde : Date.now();
+  if (TAREFA && painel.hidden) TAREFA.parado = typeof desde === 'number' ? desde : Date.now();
   painel.hidden = false; $('#botao-painel').hidden = true; desenharPainel(); ajustar();
 }
 function fecharPainel() { if (TAREFA) TAREFA.parado = 0; painel.hidden = true; $('#botao-painel').hidden = false; ajustar(); }
+const comoAbrir = () => (ehToque() ? 'Para o voltar a abrir, mantém o dedo no topo do ecrã.' : 'Para o voltar a abrir, carrega em Ctrl+M ou no botão do canto.');
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const PERFIS = ['Caloiro/a', 'Trabalhador/a-estudante', 'Estudante estrangeiro/a', 'Estudante de mobilidade (Erasmus)', 'Estudante deslocado/a diário/a', 'Outro'];
 
@@ -4111,10 +4133,12 @@ function desenharPainel() {
   if (TAREFA) {
     h += '<div class="pm-curso"><strong>Em curso: tarefa ' + TAREFA.def.id + ' (' + TAREFA.def.hta + ')</strong><div>«' + esc(textoTarefa(TAREFA.def)) + '»</div>' +
       '<div class="pm-num"><div><b data-pm="tempo">0 s</b><span>tempo</span></div><div><b data-pm="toques">' + TAREFA.toques + '</b><span>toques (mín. ' + TAREFA.def.minimo + ')</span></div><div><b data-pm="desvios">' + TAREFA.desvios + '</b><span>desvios</span></div></div>' +
+      '<p class="pm-nota" data-pm="parado" style="margin:0 0 10px">O tempo parou quando abriste o painel. Se o participante ainda não acabou, fecha o painel e ele continua.</p>' +
       '<div class="pm-botoes"><button type="button" class="pm-b ok" data-pm="fim" data-r="Sucesso">Concluída</button><button type="button" class="pm-b av" data-pm="fim" data-r="Sucesso com ajuda">Concluída com ajuda</button>' +
       '<button type="button" class="pm-b mau" data-pm="fim" data-r="Não concluída">Não concluída / desistiu</button><button type="button" class="pm-b" data-pm="cancelar">Cancelar (não conta)</button></div>' +
       '<p class="pm-resposta"><b>Resposta esperada:</b> ' + esc(TAREFA.def.resposta) + '</p></div>';
   } else {
+    h += '<p class="pm-nota" style="margin:0 0 10px">O painel fecha-se quando a tarefa começa. ' + comoAbrir() + '</p>';
     TAREFAS.forEach((d) => {
       h += '<div class="pm-tarefa' + (feitas.has(d.id) ? ' feita' : '') + '"><div class="pm-tx"><strong>Tarefa ' + d.id + ' (' + d.hta + ')' + (feitas.has(d.id) ? ' · feita' : '') + '</strong><q>' + esc(textoTarefa(d)) + '</q>' +
         '<small>Mínimo de toques: ' + d.minimo + (d.sucesso ? ' · termina sozinha' : ' · marcas tu o fim') + '</small></div>' +
@@ -4124,7 +4148,7 @@ function desenharPainel() {
   h += '</section>';
   if (ult && !TAREFA) {
     h += '<section class="pm-sec"><h3>Última tentativa</h3><p style="margin:0 0 8px">' + esc(ult.participante) + ' · tarefa ' + ult.tarefa + ' · <b>' + esc(ult.resultado) + '</b> · ' + fmt1(ult.duracao) + ' s · ' + ult.toques + (ult.toques === 1 ? ' toque' : ' toques') +
-      (ult.toques <= 3 ? ' <span class="pm-meta-ok">(≤ 3)</span>' : ' <span class="pm-meta-nao">(&gt; 3)</span>') + '</p>' +
+      (dentroDos3(ult) ? ' <span class="pm-meta-ok">(≤ 3)</span>' : ult.toques > 3 ? ' <span class="pm-meta-nao">(&gt; 3)</span>' : '') + '</p>' +
       '<label class="pm-campo"><span>Notas do «pensar em voz alta» (dúvidas, comentários, problemas)</span><textarea data-pm="notas">' + esc(ult.notas) + '</textarea></label>' +
       '<div class="pm-linha" style="margin-top:6px"><button type="button" class="pm-b" data-pm="guardar-notas">Guardar notas</button><button type="button" class="pm-b mau" data-pm="apagar-ultima">Apagar esta tentativa</button></div></section>';
   }
@@ -4147,7 +4171,7 @@ function desenharPainel() {
     '<button type="button" class="pm-b" data-pm="falha">' + (E.carreg.falhar ? 'Falha MB WAY: ligada' : 'Simular falha no próximo MB WAY') + '</button></div>' +
     '<div class="pm-linha" style="margin-top:8px"><label class="pm-campo"><span>Abrir um ecrã</span><select data-pm="ecra">' + EXTRA.ecras.map((n) => '<option' + (n === E.ecra ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></label>' +
     '<button type="button" class="pm-b" data-pm="ir" style="align-self:flex-end">Abrir</button></div>' +
-    '<p class="pm-nota">Fora das tarefas já foram contados ' + REG.livre.toques + ' toques. ' + (ehTelemovel() ? 'Para voltar a abrir o painel, mantém o dedo no topo do ecrã.' : '') + '</p>' +
+    '<p class="pm-nota">Fora das tarefas já foram contados ' + REG.livre.toques + ' toques. ' + comoAbrir() + '</p>' +
     '<div class="pm-linha" style="margin-top:6px"><button type="button" class="pm-b mau" data-pm="apagar">' + (painel.dataset.apagar ? 'Toca outra vez para apagar TUDO' : 'Apagar todos os registos') + '</button></div></section>';
   painel.innerHTML = h;
   desenharPainelVivo();
@@ -4158,6 +4182,8 @@ function desenharPainelVivo() {
   if (t) t.textContent = Math.round(((TAREFA.parado || Date.now()) - TAREFA.inicio) / 1000) + ' s';
   if (q) q.textContent = TAREFA.toques;
   if (d) d.textContent = TAREFA.desvios;
+  const n = $('[data-pm="parado"]', painel);
+  if (n) n.hidden = !TAREFA.parado;
 }
 setInterval(desenharPainelVivo, 1000);
 
@@ -4172,7 +4198,7 @@ painel.addEventListener('click', (e) => {
   else if (a === 'cancelar') terminarTarefa('Cancelada', true);
   else if (a === 'guardar-notas') { const u = REG.tentativas[REG.tentativas.length - 1]; if (u) { u.notas = $('[data-pm="notas"]', painel).value; guardarReg(); toastPainel(b, 'Guardado'); } }
   else if (a === 'apagar-ultima') { REG.tentativas.pop(); guardarReg(); desenharPainel(); }
-  else if (a === 'sus') { abrirSUS(); if (ehTelemovel()) fecharPainel(); }
+  else if (a === 'sus') { abrirSUS(); fecharPainel(); }
   else if (a === 'csv-t') { descarregar('AlunUE_tentativas.csv', csvTentativas()); marcarExportado('t'); }
   else if (a === 'csv-s') { descarregar('AlunUE_SUS.csv', csvSUS()); marcarExportado('s'); }
   else if (a === 'csv-e') { descarregar('AlunUE_eventos.csv', csvEventos()); marcarExportado('e'); }
@@ -4214,6 +4240,8 @@ $('#botao-painel').addEventListener('click', abrirPainel);
 })();
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !painel.hidden) fecharPainel();
+  /* Ctrl+M (de «moderador») abre e fecha o painel sem tirar o rato ao participante */
+  if (e.ctrlKey && !e.metaKey && !e.altKey && String(e.key).toLowerCase() === 'm') { e.preventDefault(); if (painel.hidden) abrirPainel(); else fecharPainel(); }
 });
 
 /* ------------------------------------------------------------ escala da moldura no computador */
@@ -4227,14 +4255,20 @@ function ajustar() {
   const mold = $('#moldura');
   const D = DISPOSITIVOS[VERSAO.disp];
   const tel = ehTelemovel();
+  const cheio = ehToque() && VERSAO.disp !== 'tel';
+  document.body.classList.toggle('cheio', cheio);
   if (tel && VERSAO.disp === 'tel') { mold.style.width = ''; mold.style.height = ''; telemovel.style.transform = ''; painel.style.height = ''; return; }
-  const margem = tel ? 0 : 40;
-  const lateral = !painel.hidden && !tel && window.innerWidth >= 920 ? 430 + 28 : 0;
-  const s = Math.min(1, (window.innerHeight - margem) / (D.h + (tel ? 0 : 24)), (window.innerWidth - margem - lateral) / (D.w + (tel ? 0 : 24)));
+  const raiz = document.documentElement;
+  const larg = Math.min(window.innerWidth, raiz.clientWidth || window.innerWidth);
+  const alt = Math.min(window.innerHeight, raiz.clientHeight || window.innerHeight);
+  const margem = tel || cheio ? 0 : 40, bordo = tel || cheio ? 0 : 24;
+  const lateral = !painel.hidden && !tel && larg >= 920 ? 430 + (cheio ? 0 : 28) : 0;
+  const s = Math.min(cheio ? 1.3 : 1, (alt - margem) / (D.h + bordo), (larg - margem - lateral) / (D.w + bordo));
   mold.style.width = Math.round(D.w * s) + 'px';
   mold.style.height = Math.round(D.h * s) + 'px';
   telemovel.style.transform = 'scale(' + s + ')';
-  painel.style.height = tel ? '' : Math.round(Math.max(Math.min(window.innerHeight - margem, 844), D.h * s)) + 'px';
+  painel.style.height = tel ? '' : cheio ? alt + 'px' : Math.round(Math.max(Math.min(alt - margem, 844), D.h * s)) + 'px';
+  document.body.classList.toggle('pm-curto', !!TAREFA || (larg - D.w * s) / 2 < 230);
 }
 function mudarVersao(disp, lang) {
   const novo = { disp: disp || VERSAO.disp, lang: lang || VERSAO.lang };
@@ -4260,7 +4294,7 @@ function arrancar() {
   if (/moderador/.test(location.hash) || (!ehTelemovel() && window.innerWidth >= 920)) abrirPainel();
 }
 aplicarDispositivo();
-carregarPacote(pacoteDe(VERSAO)).then(() => { if (EN()) aplicarIdioma(); arrancar(); }, () => { VERSAO = { disp: 'tel', lang: 'pt' }; LS.gravar(CH_VERSAO, VERSAO); arrancar(); });
+carregarPacote(pacoteDe(VERSAO)).then(() => { if (EN()) aplicarIdioma(); arrancar(); }, () => { VERSAO = { disp: 'tel', lang: 'pt' }; arrancar(); });
 if (ehTelemovel() && !REG.dicaVista) {
   setTimeout(() => toast('Moderador: mantém o dedo no topo do ecrã para abrir o painel de testes.', 5000), 600);
   REG.dicaVista = true;
