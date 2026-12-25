@@ -4147,6 +4147,7 @@ function registar(tipo, info) {
   REG.eventos.push(ev);
   if (REG.eventos.length > 20000) REG.eventos.splice(0, REG.eventos.length - 20000);
   guardarReg();
+  return ev;
 }
 function descrever(el) {
   if (!el) return '';
@@ -4159,7 +4160,30 @@ function descrever(el) {
   }
   return (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 50) || el.tagName.toLowerCase();
 }
-let toqueIni = null;
+/* O que conta como toque: o dedo sobe perto de onde desceu, ou o navegador dá um clique. O segundo caso é preciso no
+   iPad e no iPhone, que aceitam um toque em que o dedo escorrega e encostam ao botão mais próximo o que cai mesmo ao lado. */
+let toqueIni = null, porContar = false, contado = null;
+const clicavel = (el) => {
+  const c = el && el.closest && el.closest('a, button, label, input, select, textarea, [data-acao], [role="button"], [role="switch"]');
+  return c && ecraEl.contains(c) && !c.closest('[aria-hidden="true"]') ? c : null;
+};
+const ehVoltar = (rot) => /^(voltar|back)\b/i.test(rot);
+function contarToque(el, ecra, cx, cy) {
+  const alvo = clicavel(el), rot = descrever(alvo || (el.closest && el.closest('a, button, label')) || el);
+  const r = telemovel.getBoundingClientRect(), esc = r.width / telemovel.offsetWidth || 1;
+  REG.livre.toques += 1;
+  REG.livre.porEcra[ecra] = (REG.livre.porEcra[ecra] || 0) + 1;
+  if (TAREFA) {
+    TAREFA.parado = 0;
+    TAREFA.toques += 1;
+    if (!alvo) TAREFA.vazios += 1;
+    if (ehVoltar(rot)) TAREFA.voltar += 1;
+  }
+  const ev = registar('toque', { ecra, alvo: rot, interativo: !!alvo, x: Math.round((cx - r.left) / esc), y: Math.round((cy - r.top) / esc) });
+  desenharPainelVivo();
+  return ev;
+}
+document.addEventListener('pointerdown', () => { porContar = true; }, true);
 ecraEl.addEventListener('pointerdown', (e) => {
   if (!e.isPrimary) return;
   toqueIni = { x: e.clientX, y: e.clientY, t: performance.now(), alvo: e.target, ecra: E.ecra };
@@ -4170,22 +4194,25 @@ ecraEl.addEventListener('pointerup', (e) => {
   const ini = toqueIni;
   toqueIni = null;
   if (Math.hypot(e.clientX - ini.x, e.clientY - ini.y) > 12 || performance.now() - ini.t > 1500) return;
-  const alvo = ini.alvo.closest('a, button, label, input, select, textarea, [data-acao], [role="button"], [role="switch"]');
-  const interativo = !!alvo && ecraEl.contains(alvo) && !alvo.closest('[aria-hidden="true"]');
-  const rot = descrever(alvo || ini.alvo);
-  const r = telemovel.getBoundingClientRect();
-  const esc = r.width / telemovel.offsetWidth || 1;
-  const x = Math.round((ini.x - r.left) / esc), y = Math.round((ini.y - r.top) / esc);
-  REG.livre.toques += 1;
-  REG.livre.porEcra[ini.ecra] = (REG.livre.porEcra[ini.ecra] || 0) + 1;
-  if (TAREFA) {
-    TAREFA.parado = 0;
-    TAREFA.toques += 1;
-    if (!interativo) TAREFA.vazios += 1;
-    if (/^(voltar|back)\b/i.test(rot)) TAREFA.voltar += 1;
+  porContar = false;
+  contado = { t: performance.now(), ev: contarToque(ini.alvo, ini.ecra, ini.x, ini.y) };
+}, true);
+ecraEl.addEventListener('click', (e) => {
+  if (!e.isTrusted || !e.detail) return; /* o teclado também dá cliques, mas não são toques */
+  const c = contado;
+  contado = null;
+  if (c && performance.now() - c.t < 700) {
+    const alvo = c.ev.interativo ? null : clicavel(e.target);
+    if (!alvo) return;
+    /* caiu ao lado, mas o navegador acertou no botão: não é um toque no vazio */
+    c.ev.interativo = true;
+    c.ev.alvo = descrever(alvo);
+    if (TAREFA) { TAREFA.vazios -= 1; if (ehVoltar(c.ev.alvo)) TAREFA.voltar += 1; }
+    guardarReg();
+  } else if (porContar) {
+    porContar = false;
+    contarToque(e.target, E.ecra, e.clientX, e.clientY);
   }
-  registar('toque', { ecra: ini.ecra, alvo: rot, interativo, x, y });
-  desenharPainelVivo();
 }, true);
 
 function iniciarTarefa(id) {
