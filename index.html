@@ -267,6 +267,8 @@ body.cheio #painel { border-radius: 0; }
 body.cheio #barra-topo { height: 20px; color: transparent; }
 body.cheio #barra-topo .bt-icones { display: none; }
 #virar { display: none; }
+#alargar { position: fixed; left: 24px; right: 24px; bottom: 24px; margin: 0; text-align: center; font-size: 16px; color: #55605B; }
+#alargar[hidden] { display: none; }
 @media (pointer: coarse) { #botao-painel { display: none !important; } }
 @media (pointer: coarse) and (orientation: portrait) {
   body.cheio #virar { display: block; position: fixed; left: 24px; right: 24px; bottom: 32px; margin: 0; text-align: center; font-size: 16px; color: #55605B; }
@@ -327,6 +329,7 @@ body:not([data-disp="tel"]) #sobre > .sus { height: calc(100% - 64px); }
   <aside id="painel" aria-label="Painel do moderador" hidden></aside>
 </div>
 <p id="virar">Vira o iPad para a horizontal, para veres a app maior.</p>
+<p id="alargar" hidden></p>
 <button id="botao-painel" type="button" title="Painel do moderador (Ctrl+M)">Painel do moderador</button>
 <div hidden id="modelos">
 <template id="f-msg-en"><section style="flex: none; background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px">
@@ -1940,6 +1943,11 @@ const PARTE = (() => {
   return { sessao: s === 'final' ? 'Final' : 'Piloto', codigo: /^\d+$/.test(n) ? 'P' + n : n, lang: q.get('lang') === 'en' ? 'en' : 'pt', chave: '-' + s + (n ? '-' + n : '') };
 })();
 const LOCAL = PARTE ? PARTE.chave : ''; /* os dados de um participante não se misturam com os do painel */
+/* o que só vale enquanto o separador está aberto */
+const SS = {
+  ler(k) { try { const v = sessionStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
+  gravar(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* sem armazenamento */ } },
+};
 const CH_ESTADO = 'alunue-f3-estado' + LOCAL;
 const CH_REG = 'alunue-f3-registos' + LOCAL;
 const CH_VERSAO = 'alunue-f3-versao' + LOCAL;
@@ -1948,10 +1956,21 @@ const CH_VERSAO = 'alunue-f3-versao' + LOCAL;
    O telemóvel em PT está nesta página; as outras cinco versões (telemóvel EN, iPad e Mac em PT e EN)
    vêm dos ficheiros «v-…», carregados só quando o moderador as escolhe. */
 const DISPOSITIVOS = { tel: { nome: 'Telemóvel', w: 390, h: 844 }, tab: { nome: 'iPad', w: 1180, h: 820 }, pc: { nome: 'Mac', w: 1440, h: 900 } };
-/* Sem uma escolha guardada, a app abre na versão do dispositivo onde está: telemóvel, iPad ou computador. */
-const ehToque = () => window.matchMedia('(pointer: coarse)').matches;
-const dispDaqui = () => (ehToque() ? (Math.min(screen.width, screen.height) >= 700 ? 'tab' : 'tel') : (window.innerWidth >= 920 ? 'pc' : 'tel'));
-let VERSAO = LS.ler(CH_VERSAO);
+/* A app abre sempre na versão do aparelho onde está: telemóvel, iPad (ou outro tablet) ou computador. Primeiro vê-se o que
+   o navegador diz que é; só na dúvida se decide pelo tipo de apontador e pelo tamanho. Uma versão escolhida no painel
+   vale até se fechar o separador. */
+const APARELHO = (() => {
+  const u = navigator.userAgent, menor = Math.min(screen.width, screen.height);
+  if (/iPhone|iPod|Windows Phone/.test(u)) return 'tel';
+  if (/Android/.test(u)) return /Mobile/.test(u) ? 'tel' : 'tab';
+  if (/Windows|CrOS/.test(u)) return 'pc'; /* também os portáteis com ecrã tátil */
+  /* o iPad apresenta-se como um Mac, mas aceita vários dedos; um telemóvel com «ver como computador» também */
+  const tatil = /iPad/.test(u) || (/Macintosh/.test(u) ? navigator.maxTouchPoints > 1 : window.matchMedia('(pointer: coarse)').matches);
+  return tatil ? (menor >= 600 ? 'tab' : 'tel') : 'pc';
+})();
+const ehToque = () => APARELHO !== 'pc';
+const dispDaqui = () => (window.innerWidth < 560 ? 'tel' : APARELHO); /* numa janela muito estreita só cabe a de telemóvel */
+let VERSAO = SS.ler(CH_VERSAO);
 if (!VERSAO || !DISPOSITIVOS[VERSAO.disp] || !['pt', 'en'].includes(VERSAO.lang)) VERSAO = { disp: dispDaqui(), lang: PARTE ? PARTE.lang : 'pt' };
 const pacoteDe = (v) => (v.disp === 'tel' ? '' : v.disp) + (v.lang === 'en' ? (v.disp === 'tel' ? 'en' : '-en') : '');
 const sufixo = () => { const p = pacoteDe(VERSAO); return p ? '-' + p : ''; };
@@ -4518,6 +4537,7 @@ function ajustar() {
   const tel = ehTelemovel();
   const cheio = ehToque() && VERSAO.disp !== 'tel';
   document.body.classList.toggle('cheio', cheio);
+  $('#alargar').hidden = true;
   if (tel && VERSAO.disp === 'tel') { mold.style.width = ''; mold.style.height = ''; telemovel.style.transform = ''; painel.style.height = ''; return; }
   const raiz = document.documentElement;
   const larg = Math.min(window.innerWidth, raiz.clientWidth || window.innerWidth);
@@ -4530,13 +4550,15 @@ function ajustar() {
   telemovel.style.transform = 'scale(' + s + ')';
   painel.style.height = tel ? '' : cheio ? alt + 'px' : Math.round(Math.max(Math.min(alt - margem, 844), D.h * s)) + 'px';
   document.body.classList.toggle('pm-curto', !!TAREFA || (larg - D.w * s) / 2 < 230);
+  $('#alargar').hidden = !(VERSAO.disp === 'pc' && !ehToque() && s < 0.62 && painel.hidden);
+  if (!$('#alargar').hidden) $('#alargar').textContent = L('Aumenta a janela do navegador, para veres a app maior.', 'Make the browser window bigger to see the app larger.');
 }
 function mudarVersao(disp, lang) {
   const novo = { disp: disp || VERSAO.disp, lang: lang || VERSAO.lang };
   return carregarPacote(pacoteDe(novo)).then(() => {
     const mudouIdioma = novo.lang !== VERSAO.lang;
     VERSAO = novo;
-    LS.gravar(CH_VERSAO, VERSAO);
+    SS.gravar(CH_VERSAO, VERSAO);
     if (mudouIdioma) aplicarIdioma();
     aplicarDispositivo();
     registar('versao', { para: versaoTxt() });
