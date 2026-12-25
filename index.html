@@ -119,6 +119,12 @@ body { margin: 0; background: #E4E1D8; font-family: Inter, system-ui, -apple-sys
 #ecra [hidden] { display: none !important; }
 #ecra button { font: inherit; cursor: pointer; }
 #ecra input[type="text"], #ecra input[type="search"], #ecra textarea { font: inherit; }
+/* atalho para o ecrã onde já se está (iPad e Mac) e prazo assinalado na lista */
+#ecra aside a[aria-current="page"] { cursor: default; }
+#ecra aside a[aria-current="page"]:not([style*="background: #9E1C33"]) { background: #FBEFF1 !important; }
+#ecra [data-procura] .chip { background: #FFFFFF !important; color: #16201C !important; border-color: #D9D6CC !important; }
+@keyframes assinalar { 0%, 60% { box-shadow: 0 0 0 3px #9E1C33; } 100% { box-shadow: 0 0 0 3px transparent; } }
+#ecra .assinalar { animation: assinalar 1.6s ease-out 1; }
 /* assistente (chat) */
 #ecra [data-lista="chat"]::-webkit-scrollbar, #ecra [data-lista="sugestoes"]::-webkit-scrollbar { display: none; }
 #ecra [data-chat="form"] label:focus-within { border-color: #9E1C33 !important; box-shadow: 0 0 0 3px #FBEFF1; }
@@ -245,7 +251,7 @@ body[data-disp="tab"] #telemovel { width: 1180px; height: 820px; border-radius: 
 body[data-disp="pc"] #telemovel { width: 1440px; height: 900px; border-radius: 10px; box-shadow: 0 0 0 12px #26292B, 0 0 0 13px #3A3E40, 0 24px 60px rgba(22, 32, 28, 0.28); }
 body[data-disp="tab"] #barra-topo { padding: 0 22px; }
 body[data-disp="pc"] #barra-topo { display: none; }
-body:not([data-disp="tel"]) #toast { bottom: 40px; max-width: 420px; }
+body:not([data-disp="tel"]) #toast { bottom: 88px; max-width: 420px; } /* por cima dos botões do fundo */
 body:not([data-disp="tel"]) #sobre { background: rgba(22, 32, 28, 0.45); align-items: center; justify-content: center; }
 body:not([data-disp="tel"]) #sobre > div { flex: none; width: 600px; max-height: calc(100% - 64px); background: #F6F5F1; border-radius: 24px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25); overflow: hidden; }
 body:not([data-disp="tel"]) #sobre > .sus { height: calc(100% - 64px); }
@@ -1968,6 +1974,7 @@ function estadoNovo() {
     propinas: d.propinas.prestacoes, propPaga: null,
     eventos: { cv: false, futsal: false, intl: false }, vagas,
     exportacoes: [], erroExportar: '',
+    sala: null, pedidosEst: [],
     media: d.mediaSimulada,
     pref: { tamanho: 'n' },
     ui: {},
@@ -1975,7 +1982,7 @@ function estadoNovo() {
   };
 }
 let E = LS.ler(CH_ESTADO);
-if (!E || E.versao !== DADOS.meta.versao) E = estadoNovo();
+E = E && E.versao === DADOS.meta.versao ? Object.assign(estadoNovo(), E) : estadoNovo();
 const guardar = () => LS.gravar(CH_ESTADO, E);
 
 /* ------------------------------------------------------------ consultas aos dados */
@@ -2281,6 +2288,13 @@ function horarioGrade(root) {
       inserir(r.dia, el, r.hora);
     });
   }
+  if (modeloAlmoco && salaNoHorario('qui')) {
+    const el = modeloAlmoco.cloneNode(true);
+    el.removeAttribute('data-modelo'); el.hidden = false;
+    txt(el.firstElementChild, E.sala.hora);
+    cartaoSala(el);
+    inserir('qui', el, E.sala.hora);
+  }
   if (modeloNormal) {
     Object.keys(E.eventos).filter((id) => E.eventos[id]).forEach((id) => {
       const ev = evento(id);
@@ -2397,6 +2411,13 @@ C.Horario = (root) => {
       txt(el.querySelector('strong + span'), L('Evento · ', 'Event · ') + ev.local);
       linhas.push({ h: ev.hora, el });
     });
+    if (salaNoHorario(d)) {
+      const el = fragmento('h-almoco'), a = el.querySelector('a');
+      txt(el.firstElementChild, E.sala.hora);
+      a.firstElementChild.remove(); /* sem o ícone dos talheres */
+      cartaoSala(a);
+      linhas.push({ h: E.sala.hora, el });
+    }
     linhas.sort((a, b) => minutos(a.h) - minutos(b.h));
     if (!aulasDoDia(d).length) {
       const el = fragmento('h-livre');
@@ -2534,6 +2555,156 @@ C.Carregar = (root) => {
 };
 
 C.Notas = () => {};
+
+/* ---- procurar dentro de um ecrã: Ajuda, Glossário e Campus ---- */
+/* Palavras que as pessoas usam e que não estão escritas na lista, para a pesquisa também as encontrar (PT e EN). */
+const CHAVES = {
+  ServAcademicos: 'propina pagamento matricula inscricao certidao certificado diploma estatuto declaracao registo academico fee tuition enrolment certificate diploma transcript statement student status',
+  ServSASUE: 'bolsa alojamento residencia quarto cantina refeicao comida almoco scholarship grant housing accommodation residence canteen food meal lunch',
+  ServDIM: 'erasmus mobilidade internacional estrangeiro visto intercambio mobility exchange international abroad visa',
+  ServInformatica: 'palavra-passe password senha conta email correio wifi wi-fi eduroam internet rede moodle siiue login account network',
+  SaudeMental: 'ansiedade stress triste tristeza sozinho depressao psicologo psicologa consulta saude mental anxiety sad lonely counselling psychologist health',
+  Docente: 'professor professora docente cadeira disciplina trabalho nota mensagem teacher lecturer course grade message',
+  Estudo: 'estudar estudo livros lugares sala grupo silencio library study books seats room',
+  Leoes: 'arquitetura artes architecture arts lions',
+  Mapa: 'anfiteatro sala aula laboratorio mapa caminho lecture classroom lab map',
+};
+const radical = (w) => w.replace(/(oes|aes|aos|ao)$/, '').replace(/(es|s)$/, '');
+/* texto de um elemento com espaços entre as partes («Data alterada Programação…» e não «Data alteradaProgramação…») */
+function textoDe(el) {
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), p = [];
+  while (w.nextNode()) p.push(w.currentNode.data);
+  return p.join(' ');
+}
+function comparar(texto, q) {
+  const t = semAcento(texto), palavras = t.split(/[^a-z0-9]+/).filter(Boolean), radicais = palavras.map(radical).filter((r) => r.length >= 4);
+  const tem = (w) => {
+    if (w.length < 4) return palavras.some((x) => x.startsWith(w)); /* «IT» é uma palavra, não um bocado de «mobilITy» */
+    const r = radical(w);
+    return t.includes(w) || (r.length >= 4 && radicais.some((x) => x.startsWith(r) || (r.startsWith(x) && r.length - x.length < 2)));
+  };
+  const ps = q.split(/\s+/).filter(Boolean);
+  return { todas: ps.every(tem), alguma: ps.some((w) => w.length > 3 && tem(w)) };
+}
+let VEIO_DE = null; /* ecrã de onde se veio (posto em ir()) */
+function procurarAqui(root, campo, seletor, mais) {
+  const inp = $(campo, root), itens = Array.from($$(seletor, root));
+  if (!inp || !itens.length) return;
+  /* a pesquisa só se mantém ao voltar de um dos resultados; vindo de outro sítio, o ecrã abre limpo */
+  if (inp.value && VEIO_DE !== E.ecra && !itens.some((el) => el.dataset.ir === VEIO_DE)) { inp.value = ''; guardarUI(inp); }
+  const bloco = itens[0].parentElement, soItens = Array.from(bloco.children).every((x) => itens.includes(x));
+  const nada = document.createElement('p');
+  nada.setAttribute('role', 'status');
+  nada.style.cssText = 'flex: none; margin: 0; font-size: 15px; line-height: 1.45; color: #16201C';
+  inp.closest('label').insertAdjacentElement('afterend', nada);
+  const grupo = itens.map((el) => el.dataset.show), linha = itens.map((el) => el.style.borderBottom);
+  const filtrar = () => {
+    const q = semAcento(inp.value.trim());
+    const r = itens.map((el) => comparar([textoDe(el), CHAVES[el.dataset.ir] || '', (mais || {})[el.dataset.ir] || ''].join(' '), q));
+    const regra = r.some((x) => x.todas) ? 'todas' : 'alguma';
+    let n = 0;
+    itens.forEach((el, i) => {
+      const fica = !q || r[i][regra];
+      el.hidden = !fica;
+      if (grupo[i]) el.dataset.show = q ? 'serv est edif' : grupo[i]; /* no Campus, procura nos três separadores */
+      if (fica) n += 1;
+    });
+    if (soItens) {
+      bloco.hidden = !n;
+      const ult = itens.filter((el) => !el.hidden).pop();
+      itens.forEach((el, i) => { el.style.borderBottom = el === ult ? '0' : linha[i]; });
+    }
+    bloco.toggleAttribute('data-procura', !!q); /* os separadores do Campus ficam todos apagados enquanto se procura */
+    nada.hidden = n > 0;
+    nada.textContent = n ? '' : L('Sem resultados para «' + inp.value.trim() + '». Experimenta outra palavra.', 'No results for “' + inp.value.trim() + '”. Try another word.');
+  };
+  inp.addEventListener('input', filtrar);
+  inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } });
+  $$('input[type="radio"]', bloco).forEach((i) => i.addEventListener('click', () => { if (inp.value) { inp.value = ''; guardarUI(inp); filtrar(); } }));
+  filtrar();
+}
+C.Ajuda = (root) => procurarAqui(root, '#qa', 'main section > a[data-ir]', { ServSASUE: 'room casa' });
+C.Glossario = (root) => procurarAqui(root, '#gq', 'main dl > div');
+C.Servicos = (root) => procurarAqui(root, '#q', 'main [data-show]');
+
+/* ---- copiar a referência Multibanco ---- */
+function copiarTexto(t) {
+  const antiga = () => {
+    const a = document.createElement('textarea');
+    a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position: fixed; left: -999px; top: 0; font-size: 16px';
+    document.body.appendChild(a); a.select(); a.setSelectionRange(0, t.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    a.remove();
+    return ok;
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).then(() => true, antiga);
+  return Promise.resolve(antiga());
+}
+C.ReferenciaMB = (root) => {
+  const c = $('#copiar', root);
+  c.checked = false;
+  c.addEventListener('change', () => {
+    if (!E.ref) return;
+    c.checked = true;
+    copiarTexto(E.ref.numero.replace(/\s/g, '')).then((ok) => {
+      if (ok) return;
+      c.checked = false;
+      toast(L('Este navegador não deixou copiar. A referência é ', 'This browser did not allow copying. The reference is ') + E.ref.numero + '.', 4200);
+    });
+  });
+};
+
+/* ---- sala de grupo: a confirmação mostra a sala e a hora que se escolheram ---- */
+const salaInfo = (v) => {
+  const s = modelo('ReservaSala').content.querySelector('input[name="sala"][value="' + v + '"]').closest('label').querySelector('strong');
+  return { nome: s.textContent, pessoas: (s.nextElementSibling.textContent.match(/\d+/) || [''])[0] };
+};
+C.ReservaSala = (root) => { $('[data-ir="ReservaSalaOK"]', root).setAttribute('data-acao', 'reservarSala'); };
+C.ReservaSalaOK = (root) => {
+  const s = E.sala, [topo, dados] = $$('main section', root), cal = $('#salacal', root), fim = $('main > a[data-ir="Estudo"]', root);
+  if (!s) { /* reserva cancelada e a pessoa voltou atrás */
+    topo.firstElementChild.hidden = true;
+    txt($('h2', topo), L('Não tens nenhuma sala reservada', 'You have no room booked'));
+    txt($('p', topo), L('Podes reservar uma por 1 hora, na quinta.', 'You can book one for 1 hour on Thursday.'));
+    dados.hidden = true; cal.closest('label').hidden = true;
+    ligar(fim, 'ReservaSala'); fim.textContent = L('Reservar sala de grupo', 'Book a group room');
+    return;
+  }
+  const i = salaInfo(s.sala);
+  const valores = [i.nome, L('Quinta, ', 'Thursday, ') + s.hora + ' – ' + (parseInt(s.hora, 10) + 1) + ':00', L('Até ', 'Up to ') + i.pessoas];
+  Array.from(dados.children).forEach((d, k) => { if (valores[k]) txt(d.lastElementChild, valores[k]); });
+  cal.checked = !!s.cal;
+  cal.addEventListener('change', () => { if (E.sala) { E.sala.cal = cal.checked; guardar(); } });
+  const b = modelo('InscricaoOK').content.querySelector('main a[data-ir="Inscricao"]').cloneNode(false);
+  ligar(b, 'Estudo', 'cancelarSala');
+  b.textContent = L('Cancelar reserva', 'Cancel booking');
+  fim.insertAdjacentElement('afterend', b);
+};
+/* «Adicionar ao calendário» põe a sala no horário de quinta; tocar nela abre a reserva */
+const salaNoHorario = (d) => d === 'qui' && !!E.sala && !!E.sala.cal;
+function cartaoSala(a) {
+  ligar(a, 'ReservaSalaOK');
+  txt(a.querySelector('strong'), L('Sala de grupo', 'Group room'));
+  txt(a.querySelector('strong + span'), salaInfo(E.sala.sala).nome);
+}
+
+/* ---- pedido de estatuto: diz qual foi pedido e fica assinalado na lista ---- */
+const ESTATUTOS = ['te', 'at', 'di'];
+C.PedidoEstatuto = (root) => { $('[data-ir="PedidoEnviado"]', root).setAttribute('data-acao', 'pedirEstatuto'); };
+C.PedidoEnviado = (root) => {
+  const ult = E.pedidosEst[E.pedidosEst.length - 1];
+  if (!ult) return;
+  const nome = modelo('PedidoEstatuto').content.querySelector('input[name="est"][value="' + ult + '"]').closest('label').querySelector('strong').textContent;
+  txt($('main h2 + p', root), L('Os Serviços Académicos vão analisar o teu pedido: ', 'Academic Services will review your request: ') + nome + '.');
+};
+C.Estatutos = (root) => {
+  E.pedidosEst.forEach((v) => {
+    const linha = $$('main section', root)[ESTATUTOS.indexOf(v)].lastElementChild;
+    linha.textContent = L('Pedido enviado · em análise', 'Request sent · under review');
+    linha.style.color = '#1E6B45';
+  });
+};
 C.NotaDetalhe = (root) => {
   E.notas.forEach((n) => { if (n.id === 'mn-f1') n.nova = false; });
   lerAviso('nota-mn');
@@ -2549,7 +2720,26 @@ C.NotaDetalhe = (root) => {
 };
 C.Alteracao = () => lerAviso('alt-elet');
 C.AulaCancelada = () => lerAviso('canc-sc');
-C.Avaliacoes = () => lerAviso('mt-data');
+C.Avaliacoes = (root) => {
+  lerAviso('mt-data');
+  /* No iPad e no Mac, os prazos do resumo ao lado estão nesta mesma lista: tocar num mostra onde ele está. */
+  const lado = $$('aside:not(.side) a[data-ir="Avaliacoes"]', root);
+  lado.forEach((a) => {
+    const nome = (a.textContent.split('—')[1] || '').trim();
+    if (!nome) { a.hidden = true; return; } /* «Ver todos» não faz falta aqui */
+    const alvo = Array.from($$('main [data-show~="prox"]', root)).find((x) => comparar(textoDe(x), semAcento(nome)).todas);
+    if (!alvo) return;
+    a.removeAttribute('data-ir'); a.removeAttribute('href'); a.setAttribute('role', 'button'); a.tabIndex = 0; a.style.cursor = 'pointer';
+    const mostrarAlvo = () => {
+      const r = $('input[name="aval"][value="prox"]', root);
+      if (!r.checked) r.click();
+      alvo.scrollIntoView({ block: 'nearest' });
+      alvo.classList.remove('assinalar'); void alvo.offsetWidth; alvo.classList.add('assinalar');
+    };
+    a.addEventListener('click', mostrarAlvo);
+    a.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mostrarAlvo(); } });
+  });
+};
 C.EventoCV = () => lerAviso('ev-cv');
 
 C.Avisos = (root) => {
@@ -3714,6 +3904,20 @@ const ACOES = {
     p.paga = DADOS.relogio.data;
     E.propPaga = { n: p.n, valor: v, metodo: 'MB WAY' };
   },
+  reservarSala() {
+    const nova = { sala: ($('input[name="sala"]:checked') || {}).value || 'bg', hora: ($('input[name="hsala"]:checked') || {}).value || '14:00', cal: false }, antes = E.sala;
+    if (antes && antes.sala === nova.sala && antes.hora === nova.hora) { toast(L('Já tens esta sala reservada a essa hora.', 'You already have this room booked at that time.')); return; }
+    E.sala = nova;
+    if (antes) toast(L('A tua reserva anterior foi trocada por esta.', 'This replaces your previous booking.'));
+  },
+  cancelarSala() { E.sala = null; toast(L('Reserva da sala cancelada.', 'Room booking cancelled.')); },
+  pedirEstatuto() {
+    if (!$('#anexo').checked) { toast(L('Falta anexar o documento.', 'You still need to attach the document.')); return false; }
+    const v = ($('input[name="est"]:checked') || {}).value || 'te';
+    delete E.ui.PedidoEstatuto;
+    if (E.pedidosEst.includes(v)) { toast(L('Já pediste este estatuto: está em análise.', 'You already requested this status: it is under review.')); return 'Estatutos'; }
+    E.pedidosEst.push(v);
+  },
   inscreverEvento(id, input) {
     if (input.checked) {
       if (E.vagas[id] <= 0) { input.checked = false; toast(L('Já não há vagas.', 'There are no places left.')); return; }
@@ -3750,6 +3954,7 @@ function ir(nome, opts) {
   const t = modelo(nome);
   if (!t) { toast((EN() ? 'This screen does not exist yet: ' : 'Este ecrã ainda não existe: ') + nome); return; }
   const de = E.ecra;
+  VEIO_DE = de;
   const scroll = opts.manter && $('main', ecraEl) ? $('main', ecraEl).scrollTop : 0;
   E.ecra = nome;
   ecraEl.dataset.ecra = nome;
@@ -3761,6 +3966,7 @@ function ir(nome, opts) {
   aplicar(root);
   fixarRadios(root);
   escalar(root);
+  $$('aside [data-ir="' + nome + '"]', root).forEach((a) => { if (!a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'page'); });
   if (opts.manter && $('main', root)) $('main', root).scrollTop = scroll;
   guardar();
   if (!opts.manter) {
@@ -4199,12 +4405,12 @@ painel.addEventListener('click', (e) => {
   else if (a === 'guardar-notas') { const u = REG.tentativas[REG.tentativas.length - 1]; if (u) { u.notas = $('[data-pm="notas"]', painel).value; guardarReg(); toastPainel(b, 'Guardado'); } }
   else if (a === 'apagar-ultima') { REG.tentativas.pop(); guardarReg(); desenharPainel(); }
   else if (a === 'sus') { abrirSUS(); fecharPainel(); }
-  else if (a === 'csv-t') { descarregar('AlunUE_tentativas.csv', csvTentativas()); marcarExportado('t'); }
-  else if (a === 'csv-s') { descarregar('AlunUE_SUS.csv', csvSUS()); marcarExportado('s'); }
-  else if (a === 'csv-e') { descarregar('AlunUE_eventos.csv', csvEventos()); marcarExportado('e'); }
-  else if (a === 'json') { descarregar('AlunUE_resultados.json', JSON.stringify(REG, null, 2), 'application/json'); marcarExportado('t', 's', 'e'); }
-  else if (a === 'ver-t') { mostrarTexto(csvTentativas().replace(/^\ufeff/, '')); marcarExportado('t'); }
-  else if (a === 'ver-s') { mostrarTexto(csvSUS().replace(/^\ufeff/, '')); marcarExportado('s'); }
+  else if (a === 'csv-t') { marcarExportado('t'); descarregar('AlunUE_tentativas.csv', csvTentativas()); }
+  else if (a === 'csv-s') { marcarExportado('s'); descarregar('AlunUE_SUS.csv', csvSUS()); }
+  else if (a === 'csv-e') { marcarExportado('e'); descarregar('AlunUE_eventos.csv', csvEventos()); }
+  else if (a === 'json') { marcarExportado('t', 's', 'e'); descarregar('AlunUE_resultados.json', JSON.stringify(REG, null, 2), 'application/json'); }
+  else if (a === 'ver-t') { marcarExportado('t'); mostrarTexto(csvTentativas().replace(/^\ufeff/, '')); }
+  else if (a === 'ver-s') { marcarExportado('s'); mostrarTexto(csvSUS().replace(/^\ufeff/, '')); }
   else if (a === 'repor') { const tam = E.pref.tamanho; E = estadoNovo(); E.pref.tamanho = tam; E.sessao.entrou = true; E.sessao.boasVindas = true; ir('Main', { manter: true }); desenharPainel(); }
   else if (a === 'falha') { E.carreg.falhar = !E.carreg.falhar; guardar(); desenharPainel(); }
   else if (a === 'ir') { const n = $('[data-pm="ecra"]', painel).value; ir(n); if (ehTelemovel()) fecharPainel(); }
@@ -4294,7 +4500,8 @@ function arrancar() {
   if (/moderador/.test(location.hash) || (!ehTelemovel() && window.innerWidth >= 920)) abrirPainel();
 }
 aplicarDispositivo();
-carregarPacote(pacoteDe(VERSAO)).then(() => { if (EN()) aplicarIdioma(); arrancar(); }, () => { VERSAO = { disp: 'tel', lang: 'pt' }; arrancar(); });
+/* os dados guardados podem ter ficado noutro idioma (dois separadores abertos): ao abrir, passam sempre para o da versão */
+carregarPacote(pacoteDe(VERSAO)).then(() => { aplicarIdioma(); arrancar(); }, () => { VERSAO = { disp: 'tel', lang: 'pt' }; aplicarIdioma(); arrancar(); });
 if (ehTelemovel() && !REG.dicaVista) {
   setTimeout(() => toast('Moderador: mantém o dedo no topo do ecrã para abrir o painel de testes.', 5000), 600);
   REG.dicaVista = true;
