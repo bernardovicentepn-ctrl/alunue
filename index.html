@@ -4627,7 +4627,9 @@ function mostrarPasso() {
       '<p>' + L('Vais experimentar a AlunUÉ, um protótipo de uma app para os estudantes da Universidade de Évora. São ' + TAREFAS.length + ' tarefas curtas e um questionário, 10 a 20 minutos no total.',
         'You will try AlunUÉ, a prototype of an app for students at the University of Évora. There are ' + TAREFAS.length + ' short tasks and a questionnaire, 10 to 20 minutes in total.') + '</p>' +
       '<ul><li>' + L('Testamos a app, não a ti: não há respostas certas nem erradas.', 'We are testing the app, not you: there are no right or wrong answers.') + '</li>' +
-      '<li>' + L('Vai dizendo em voz alta o que estás a pensar: o que procuras, o que esperavas e o que te confunde.', 'Say out loud what you are thinking: what you look for, what you expected and what confuses you.') + '</li>' +
+      /* no piloto pensa-se em voz alta; na avaliação final não, para não alterar os tempos */
+      '<li>' + (PARTE.sessao === 'Final' ? L('Faz as tarefas com calma e sem pedir ajuda, como se usasses a app no dia a dia.', 'Take your time and do the tasks without asking for help, as if you used the app every day.')
+        : L('Vai dizendo em voz alta o que estás a pensar: o que procuras, o que esperavas e o que te confunde.', 'Say out loud what you are thinking: what you look for, what you expected and what confuses you.')) + '</li>' +
       '<li>' + L('Na app, és o Diogo, estudante de Engenharia Mecatrónica, e é segunda-feira, 23 de novembro, às 13:25.', 'In the app you are Diogo, a Mechatronics Engineering student, and it is Monday, 23 November, 13:25.') + '</li>' +
       '<li>' + L('Registamos os toques, os tempos e as tuas respostas, com um código em vez do teu nome. Podes parar quando quiseres.', 'We record taps, times and your answers, under a code instead of your name. You can stop at any time.') + '</li></ul>' +
       '<fieldset><legend>' + L('Qual destas frases te descreve melhor?', 'Which of these describes you best?') + '</legend>' +
