@@ -155,6 +155,9 @@ body { margin: 0; background: #E4E1D8; font-family: Inter, system-ui, -apple-sys
 .sb-centro p { margin: 0; color: #55605B; line-height: 1.45; }
 .sb-botao { min-height: 52px; padding: 0 24px; border: 0; border-radius: 14px; background: #9E1C33; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer; }
 .sb-botao.sec { background: #FFFFFF; color: #16201C; border: 1px solid #D9D6CC; }
+a.sb-botao { display: flex; align-items: center; justify-content: center; box-sizing: border-box; text-decoration: none; }
+.pt-duas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pt-duas .sb-botao { padding: 0 8px; }
 .sus { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .sus header { flex: none; padding: 26px 20px 10px; }
 .sus header h2 { margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 22px; }
@@ -311,7 +314,7 @@ body:not([data-disp="tel"]) #sobre > .sus { height: calc(100% - 64px); }
 [data-lista="turnos"] input[type="radio"] { position: absolute !important; opacity: 0 !important; width: 1px !important; height: 1px !important; min-width: 0 !important; margin: 0 !important; pointer-events: none !important; }
 [data-lista="turnos"] label { cursor: pointer; }
 [data-lista="turnos"] label:has(input:disabled) { cursor: default; }
-[data-lista="turnos"] label:has(input:not(:disabled))::after { content: ""; flex: none; width: 8px; height: 8px; margin: 0 4px 0 12px; border-top: 2px solid #9E1C33; border-right: 2px solid #9E1C33; transform: rotate(45deg); }
+[data-lista="turnos"] label:has(input:disabled) [data-inscrever] { display: none !important; }
 
 </style>
 </head>
@@ -951,7 +954,7 @@ body:not([data-disp="tel"]) #sobre > .sus { height: calc(100% - 64px); }
 <input data-checked="1" id="e2" style="flex: none; width: 22px; height: 22px; margin: 0; accent-color: #9E1C33" type="checkbox"/>
 <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600">Avaliações e entregas</span><span style="font-size: 14px; color: #55605B">Frequências, exames e prazos do Moodle</span></span></label>
 <label for="e3" style="min-height: 48px; padding: 10px 0; display: flex; align-items: center; gap: 12px; ">
-<input id="e3" style="flex: none; width: 22px; height: 22px; margin: 0; accent-color: #9E1C33" type="checkbox"/>
+<input data-checked="1" id="e3" style="flex: none; width: 22px; height: 22px; margin: 0; accent-color: #9E1C33" type="checkbox"/>
 <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600">Eventos inscritos</span><span style="font-size: 14px; color: #55605B">Atividades em que te inscreveste</span></span></label>
 </fieldset>
 <fieldset data-region="dest" style="flex: none; margin: 0; background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; padding: 4px 16px"><legend style="padding: 10px 4px 0; font-size: 14px; font-weight: 700; color: #55605B">Para onde</legend>
@@ -1010,17 +1013,17 @@ body:not([data-disp="tel"]) #sobre > .sus { height: calc(100% - 64px); }
 <a aria-label="Voltar a Académico" data-ir="Academico" href="#/Academico" style="flex: none; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #16201C"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22"><path d="m15 18-6-6 6-6"></path></svg></a>
 <h1 style="flex: 1; margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">Inscrição em turmas</h1>
 </header><main style="flex: 1; min-height: 0; padding: 8px 16px 20px; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
-<section style="flex: none; background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #55605B">Unidade curricular (UC) · 2.º semestre</span><strong style="font-size: 18px">Automação Industrial</strong></section>
+<section style="flex: none; padding: 0 2px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #55605B">Unidade curricular (UC) · 2.º semestre</span><strong style="font-size: 18px">Automação Industrial</strong></section>
 <div style="flex: none; display: flex; align-items: center; justify-content: space-between"><span style="font-size: 14px; font-weight: 700; color: #55605B">Escolhe o turno prático</span>
 <a data-ir="Glossario" href="#/Glossario" style="min-height: 48px; display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>O que é um turno?</a></div>
 <p style="flex: none; margin: 0; padding: 12px 14px; border-radius: 14px; background: #ECEAE4; font-size: 14px; line-height: 1.4; color: #3F4743"><strong>Turno prático (PL)</strong>: grupo mais pequeno da mesma cadeira, com aulas em laboratório. Só vais ao teu turno.</p>
 <div data-lista="turnos" data-region="turno" style="flex: none; display: flex; flex-direction: column; gap: 10px"><label class="opt" style="flex: none; border-radius: 16px; border: 1px solid #E6E3DA; background: #FFFFFF; padding: 12px 14px; display: flex; align-items: center; gap: 12px">
 <input data-checked="1" name="turno" style="flex: none; width: 22px; height: 22px; margin: 0; accent-color: #9E1C33" type="radio" value="pl1"/>
-<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px; color: #16201C">PL1</strong><span style="font-size: 14px; color: #55605B">Segunda, 11:00 – 13:00 · Lab. 2</span></span><span style="font-size: 14px; font-weight: 700; color: #16201C">3 vagas</span></label><label style="flex: none; border-radius: 16px; border: 1px dashed #B9B4A6; background: #F1EFE9; padding: 12px 14px; display: flex; align-items: center; gap: 12px">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="display: flex; gap: 8px; align-items: baseline"><strong style="font-size: 16px; color: #16201C">PL1</strong><span data-vagas="1" style="font-size: 14px; font-weight: 700; color: #1E6B45">3 vagas</span></span><span style="font-size: 14px; color: #55605B">Segunda, 11:00 – 13:00 · Lab. 2</span></span><span aria-hidden="true" data-inscrever="1" style="flex: none; min-height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; background: #9E1C33; color: #FFFFFF; font-size: 14px; font-weight: 600; display: flex; align-items: center"></span></label><label style="flex: none; border-radius: 16px; border: 1px dashed #B9B4A6; background: #F1EFE9; padding: 12px 14px; display: flex; align-items: center; gap: 12px">
 <input disabled="" name="turno" style="flex: none; width: 22px; height: 22px; margin: 0; accent-color: #9E1C33" type="radio" value="pl2"/>
-<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px; color: #55605B">PL2</strong><span style="font-size: 14px; color: #55605B">Quarta, 14:00 – 16:00 · Lab. 1</span></span><span style="font-size: 14px; font-weight: 700; color: #55605B">Esgotado</span></label><label class="opt" style="flex: none; border-radius: 16px; border: 1px solid #E6E3DA; background: #FFFFFF; padding: 12px 14px; display: flex; align-items: center; gap: 12px">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px; color: #55605B">PL2</strong><span style="font-size: 14px; color: #55605B">Quarta, 14:00 – 16:00 · Lab. 1</span></span><span data-vagas="1" style="font-size: 14px; font-weight: 700; color: #55605B">Esgotado</span></label><label class="opt" style="flex: none; border-radius: 16px; border: 1px solid #E6E3DA; background: #FFFFFF; padding: 12px 14px; display: flex; align-items: center; gap: 12px">
 <input name="turno" style="flex: none; width: 22px; height: 22px; margin: 0; accent-color: #9E1C33" type="radio" value="pl3"/>
-<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px; color: #16201C">PL3</strong><span style="font-size: 14px; color: #55605B">Quinta, 09:00 – 11:00 · Lab. 2</span></span><span style="font-size: 14px; font-weight: 700; color: #16201C">8 vagas</span></label></div>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="display: flex; gap: 8px; align-items: baseline"><strong style="font-size: 16px; color: #16201C">PL3</strong><span data-vagas="1" style="font-size: 14px; font-weight: 700; color: #1E6B45">8 vagas</span></span><span style="font-size: 14px; color: #55605B">Quinta, 09:00 – 11:00 · Lab. 2</span></span><span aria-hidden="true" data-inscrever="1" style="flex: none; min-height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 10px; background: #9E1C33; color: #FFFFFF; font-size: 14px; font-weight: 600; display: flex; align-items: center"></span></label></div>
 <span data-b="turnoChoqueCurto" style="flex: none; font-size: 14px; display: flex; gap: 6px; align-items: center"></span>
 <div style="flex: 1"></div>
 
@@ -1035,7 +1038,7 @@ body:not([data-disp="tel"]) #sobre > .sus { height: calc(100% - 64px); }
 <span style="width: 72px; height: 72px; box-sizing: border-box; border-radius: 36px; background: #9E1C33; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" fill="none" height="34" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="34"><path d="M20 6 9 17l-5-5"></path></svg></span>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">Estás inscrito</h2>
 <p data-b="inscricaoOKTexto" style="margin: 0; font-size: 16px; line-height: 1.5; color: #55605B"></p>
-</section><section style="flex: none; padding: 12px 14px; border-radius: 14px; background: #FBEFF1; display: flex; gap: 10px; align-items: flex-start"><span style="color: #9E1C33"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><rect height="18" rx="2" width="18" x="3" y="4"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></span><span style="font-size: 15px; line-height: 1.4">A aula já está no teu horário do 2.º semestre e no calendário exportado.</span></section><div style="flex: 1"></div><a data-ir="Academico" href="#/Academico" style="flex: none; min-height: 52px; border-radius: 14px; background: #9E1C33; color: #FFFFFF; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px">Concluído</a><a data-ir="Inscricao" href="#/Inscricao" style="flex: none; min-height: 50px; border-radius: 14px; border: 1px solid #D9D6CC; background: #FFFFFF; color: #16201C; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px">Mudar de turno</a>
+</section><section style="flex: none; padding: 12px 14px; border-radius: 14px; background: #FBEFF1; display: flex; gap: 10px; align-items: flex-start"><span style="color: #9E1C33"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><rect height="18" rx="2" width="18" x="3" y="4"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></span><span style="font-size: 15px; line-height: 1.4">A aula já está no teu horário do 2.º semestre e no calendário exportado.</span></section><a data-acao="anularInscricao" data-ir="Inscricao" href="#/Inscricao" style="flex: none; min-height: 48px; color: #9E1C33; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center">Anular inscrição</a><div style="flex: 1"></div><a data-ir="Academico" href="#/Academico" style="flex: none; min-height: 52px; border-radius: 14px; background: #9E1C33; color: #FFFFFF; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px">Concluído</a><a data-ir="Inscricao" href="#/Inscricao" style="flex: none; min-height: 50px; border-radius: 14px; border: 1px solid #D9D6CC; background: #FFFFFF; color: #16201C; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px">Mudar de turno</a>
 </main>
 </div></template>
 <template id="t-InscricaoResumo"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #F6F5F1; font-family: Inter, system-ui, sans-serif; font-size: 16px; color: #16201C; display: flex; flex-direction: column; overflow: hidden">
@@ -1110,15 +1113,15 @@ body:not([data-disp="tel"]) #sobre > .sus { height: calc(100% - 64px); }
 </div>
 </header>
 <main style="flex: 1; min-height: 0; padding: 4px 16px 12px; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
-<a data-acao="lerAviso:alt-elet" data-ir="Alteracao" href="#/Alteracao" style="flex: none; display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 16px; background: #FFF6E0; border: 1px solid #F2D58A; color: #16201C">
+<a data-ir="Horario" href="#/Horario" style="flex: none; display: flex; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 16px; background: #FFF6E0; border: 1px solid #F2D58A; color: #16201C">
 <span style="flex: none; width: 36px; height: 36px; border-radius: 18px; background: #B45309; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="18"><path d="M12 9v4"></path><path d="M12 17h.01"></path><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg></span>
-<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><strong data-b="alertaTitulo" style="font-size: 16px"></strong><span data-b="alertaSub" style="font-size: 14px; color: #55605B"></span></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><strong data-b="alertaTitulo" style="font-size: 16px"></strong><span data-b="alerta1" style="font-size: 14px; color: #55605B"></span><span data-b="alerta2" style="font-size: 14px; color: #55605B"></span></span>
 <svg aria-hidden="true" fill="none" height="20" stroke="#55605B" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="m9 18 6-6-6-6"></path></svg>
 </a>
 <section aria-label="Hoje" style="flex: none; border-radius: 20px; overflow: hidden; background: #FFFFFF; border: 1px solid #E6E3DA">
 <div style="padding: 16px 18px; background: #9E1C33; color: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
 <span data-b="proxQuando" style="font-size: 13px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #F3D6DC"></span>
-<div style="display: flex; flex-direction: column; gap: 2px"><h2 data-b="proxUC" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600"></h2><span data-b="proxSub" style="font-size: 15px; color: #F3D6DC"></span></div>
+<a data-ir="UC" href="#/UC" style="min-height: 48px; display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><h2 data-b="proxUC" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600"></h2><span data-b="proxSub" style="font-size: 15px; color: #F3D6DC"></span></span><svg aria-hidden="true" fill="none" height="20" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20" style="flex: none"><path d="m9 18 6-6-6-6"></path></svg></a>
 <a data-ir="Mapa" href="#/Mapa" style="min-height: 48px; border-radius: 12px; background: #FFFFFF; color: #9E1C33; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M3 11l19-9-9 19-2-8-8-2z"></path></svg><span data-b="proxComoChegar"></span></a>
 </div>
 <a data-ir="Viagens" href="#/Viagens" style="min-height: 48px; padding: 0 14px; display: flex; align-items: center; gap: 10px; color: #16201C; border-bottom: 1px solid #E6E3DA"><span data-b="autocarroHora" style="flex: none; width: 40px; font-size: 14px; font-weight: 700; color: #55605B"></span><span style="flex: none; color: #55605B"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><rect height="15" rx="3" width="16" x="4" y="3"></rect><path d="M4 11h16"></path><path d="M8 21v-3M16 21v-3"></path><path d="M8 15h.01M16 15h.01"></path></svg></span><span data-b="autocarroTexto" style="flex: 1; min-width: 0; font-size: 16px; font-weight: 600"></span><svg aria-hidden="true" fill="none" height="20" stroke="#55605B" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="m9 18 6-6-6-6"></path></svg></a>
@@ -1200,14 +1203,14 @@ body:not([data-disp="tel"]) #sobre > .sus { height: calc(100% - 64px); }
 <a aria-label="Voltar a Notas" data-ir="Notas" href="#/Notas" style="flex: none; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #16201C"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22"><path d="m15 18-6-6 6-6"></path></svg></a>
 <h1 style="flex: 1; margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">Métodos Numéricos</h1>
 </header><main style="flex: 1; min-height: 0; padding: 8px 16px 16px; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
-<section style="flex: none; padding: 16px 18px; border-radius: 20px; background: #9E1C33; color: #FFFFFF; display: flex; align-items: center; gap: 16px">
+<a data-ir="Pauta" href="#/Pauta" style="flex: none; padding: 16px 18px; border-radius: 20px; background: #9E1C33; color: #FFFFFF; display: flex; align-items: center; gap: 16px; text-decoration: none">
 <strong style="font-family: 'Space Grotesk', sans-serif; font-size: 56px; line-height: 1">14</strong>
-<span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 17px">valores · Frequência 1</strong><span style="font-size: 14px; color: #F3D6DC">Publicada ontem às 18:40</span><span style="font-size: 14px; color: #F3D6DC">Peso na nota final: <span data-b="t:pesoMN"></span>%</span></span></section>
+<span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 17px">valores · Frequência 1</strong><span style="font-size: 14px; color: #F3D6DC">Publicada ontem às 18:40</span><span style="font-size: 14px; color: #F3D6DC">Peso na nota final: <span data-b="t:pesoMN"></span>%</span></span><span style="margin-left: auto; display: flex"><svg aria-hidden="true" fill="none" height="20" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20" style="flex: none"><path d="m9 18 6-6-6-6"></path></svg></span></a>
 <section style="flex: none; background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; justify-content: space-between"><h2 style="margin: 0; font-size: 14px; font-weight: 700; color: #55605B">Notas da turma</h2><span style="font-size: 14px; color: #55605B">Média: <span data-b="turmaMedia"></span></span></div>
 <div aria-label="Distribuição das notas da turma; a tua nota está no intervalo 14 a 17" data-lista="barras" role="img" style="display: flex; gap: 10px; align-items: flex-end"><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 110px"><div style="width: 100%; height: 30px; border-radius: 6px 6px 0 0; background: #CFCABD"></div><span style="font-size: 13px; font-weight: 500; color: #55605B">0–9</span></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 110px"><div style="width: 100%; height: 70px; border-radius: 6px 6px 0 0; background: #CFCABD"></div><span style="font-size: 13px; font-weight: 500; color: #55605B">10–13</span></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 110px"><div style="width: 100%; height: 54px; border-radius: 6px 6px 0 0; background: #9E1C33"></div><span style="font-size: 13px; font-weight: 700; color: #16201C">14–17</span></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 110px"><div style="width: 100%; height: 14px; border-radius: 6px 6px 0 0; background: #CFCABD"></div><span style="font-size: 13px; font-weight: 500; color: #55605B">18–20</span></div></div>
 </section>
-<div style="flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><a data-ir="Pauta" href="#/Pauta" style="min-height: 48px; border-radius: 12px; border: 1px solid #D9D6CC; background: #FFFFFF; color: #16201C; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 6px"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h5"></path></svg>Pauta oficial</a><label class="tog togs" style="flex: none; min-height: 48px; box-sizing: border-box; border-radius: 14px; background: #FFFFFF; color: #16201C; border: 1px solid #D9D6CC; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; padding: 0 14px; border-radius: 12px; padding: 0 8px"><input class="sr" id="pdf" type="checkbox"/><span class="off" style="display: flex; align-items: center; justify-content: center; gap: 8px"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>Guardar PDF</span><span class="on" style="display: flex; align-items: center; justify-content: center; gap: 8px"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M20 6 9 17l-5-5"></path></svg>PDF guardado</span></label></div>
+<div style="flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><a data-ir="Pauta" href="#/Pauta" style="min-height: 48px; border-radius: 12px; border: 1px solid #9E1C33; background: #9E1C33; color: #FFFFFF; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 6px"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h5"></path></svg>Ver a pauta</a><label class="tog togs" style="flex: none; min-height: 48px; box-sizing: border-box; border-radius: 14px; background: #FFFFFF; color: #16201C; border: 1px solid #D9D6CC; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; padding: 0 14px; border-radius: 12px; padding: 0 8px"><input class="sr" id="pdf" type="checkbox"/><span class="off" style="display: flex; align-items: center; justify-content: center; gap: 8px"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>Guardar PDF</span><span class="on" style="display: flex; align-items: center; justify-content: center; gap: 8px"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M20 6 9 17l-5-5"></path></svg>PDF guardado</span></label></div>
 <label for="off" style="background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; min-height: 48px; padding: 14px 16px; display: flex; align-items: center; gap: 12px">
 <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px; font-weight: 600">Guardar para ver sem rede</strong><span style="font-size: 14px; color: #55605B">Fica no telemóvel mesmo sem dados</span></span>
 <input data-checked="1" id="off" role="switch" style="flex: none; width: 24px; height: 24px; margin: 0; accent-color: #9E1C33" type="checkbox"/>
@@ -1226,8 +1229,8 @@ body:not([data-disp="tel"]) #sobre > .sus { height: calc(100% - 64px); }
 <a aria-label="Voltar a Académico" data-ir="Academico" href="#/Academico" style="flex: none; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #16201C"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22"><path d="m15 18-6-6 6-6"></path></svg></a>
 <h1 style="flex: 1; margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">Notas e pautas</h1>
 </header><main style="flex: 1; min-height: 0; padding: 8px 16px 16px; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
-<div data-region="sem" style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px"><div aria-label="Escolher semestre" role="radiogroup" style="flex: none; display: flex; gap: 8px; overflow: hidden"><label class="chip" style="flex: none; min-height: 48px; min-width: 48px; box-sizing: border-box; padding: 0 12px; border-radius: 24px; border: 1px solid #D9D6CC; background: #FFFFFF; color: #16201C; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center"><input class="sr" data-checked="1" name="sem" type="radio" value="s1"/>1.º semestre</label><label class="chip" style="flex: none; min-height: 48px; min-width: 48px; box-sizing: border-box; padding: 0 12px; border-radius: 24px; border: 1px solid #D9D6CC; background: #FFFFFF; color: #16201C; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center"><input class="sr" name="sem" type="radio" value="s2"/>2.º semestre</label></div><div data-show="s1" style="flex: none; display: flex; flex-direction: column; gap: 10px"><a data-ir="NotaDetalhe" href="#/NotaDetalhe" style="flex: none; background: #FFFFFF; border: 2px solid #9E1C33; border-radius: 18px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; color: #16201C">
-<span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="display: flex; gap: 8px; align-items: center"><strong style="font-size: 16px">Métodos Numéricos</strong><span data-if="notaNova" style="flex: none; align-self: center; font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 8px; background: #9E1C33; color: #FFFFFF">Nova</span></span><span style="font-size: 14px; color: #55605B">Frequência 1 · lançada ontem</span></span><strong style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; color: #9E1C33">14</strong><span style="flex: none; color: #55605B; display: flex"><svg aria-hidden="true" fill="none" height="20" stroke="#55605B" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="m9 18 6-6-6-6"></path></svg></span></a><div style="flex: none; background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; color: #16201C">
+<div data-region="sem" style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px"><div aria-label="Escolher semestre" role="radiogroup" style="flex: none; display: flex; gap: 8px; overflow: hidden"><label class="chip" style="flex: none; min-height: 48px; min-width: 48px; box-sizing: border-box; padding: 0 12px; border-radius: 24px; border: 1px solid #D9D6CC; background: #FFFFFF; color: #16201C; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center"><input class="sr" data-checked="1" name="sem" type="radio" value="s1"/>1.º semestre</label><label class="chip" style="flex: none; min-height: 48px; min-width: 48px; box-sizing: border-box; padding: 0 12px; border-radius: 24px; border: 1px solid #D9D6CC; background: #FFFFFF; color: #16201C; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center"><input class="sr" name="sem" type="radio" value="s2"/>2.º semestre</label></div><div data-show="s1" style="flex: none; display: flex; flex-direction: column; gap: 10px"><div style="flex: none; background: #FFFFFF; border: 2px solid #9E1C33; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column"><a data-ir="NotaDetalhe" href="#/NotaDetalhe" style="padding: 12px 16px; display: flex; align-items: center; gap: 12px; color: #16201C">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="display: flex; gap: 8px; align-items: center"><strong style="font-size: 16px">Métodos Numéricos</strong><span data-if="notaNova" style="flex: none; align-self: center; font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 8px; background: #9E1C33; color: #FFFFFF">Nova</span></span><span style="font-size: 14px; color: #55605B">Frequência 1 · lançada ontem</span></span><strong style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; color: #9E1C33">14</strong><span style="flex: none; color: #55605B; display: flex"><svg aria-hidden="true" fill="none" height="20" stroke="#55605B" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="m9 18 6-6-6-6"></path></svg></span></a><a data-ir="Pauta" href="#/Pauta" style="min-height: 48px; border-top: 1px solid #F3D6DC; color: #9E1C33; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20" style="flex: none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h5"></path></svg>Ver a pauta</a></div><div style="flex: none; background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; color: #16201C">
 <span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="display: flex; gap: 8px; align-items: center"><strong style="font-size: 16px">Mecânica Aplicada</strong></span><span style="font-size: 14px; color: #55605B">Trabalho 1</span></span><strong style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; color: #9E1C33">16</strong></div><a data-ir="UC" href="#/UC" style="flex: none; background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; color: #16201C">
 <span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="display: flex; gap: 8px; align-items: center"><strong style="font-size: 16px">Eletrónica</strong></span><span style="font-size: 14px; color: #55605B">Relatório 1</span></span><span style="font-size: 14px; color: #55605B">Por lançar</span><span style="flex: none; color: #55605B; display: flex"><svg aria-hidden="true" fill="none" height="20" stroke="#55605B" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="m9 18 6-6-6-6"></path></svg></span></a><div style="flex: none; background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; color: #16201C">
 <span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="display: flex; gap: 8px; align-items: center"><strong style="font-size: 16px">Sistemas de Controlo</strong></span><span style="font-size: 14px; color: #55605B">Frequência 1</span></span><span style="font-size: 14px; color: #55605B">Por lançar</span></div><a data-ir="Media" href="#/Media" style="flex: none; padding: 14px 16px; border-radius: 18px; background: #FBEFF1; border: 1px solid #F3D6DC; color: #16201C; display: flex; align-items: center; gap: 14px">
@@ -1382,7 +1385,7 @@ body:not([data-disp="tel"]) #sobre > .sus { height: calc(100% - 64px); }
 <div style="display: flex; gap: 14px; align-items: center"><span aria-hidden="true" style="flex: none; width: 52px; height: 52px; border-radius: 26px; background: rgba(255,255,255,0.2); font-weight: 700; font-size: 18px; display: flex; align-items: center; justify-content: center">DF</span>
 <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 18px">Diogo Fernandes</strong><span style="font-size: 14px; color: #F3D6DC">N.º <span data-b="numero"></span> · Eng. Mecatrónica</span></span></div>
 <a data-ir="CartaoDigital" href="#/CartaoDigital" style="min-height: 48px; border-radius: 12px; background: #FFFFFF; color: #9E1C33; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><rect height="7" width="7" x="3" y="3"></rect><rect height="7" width="7" x="14" y="3"></rect><rect height="7" width="7" x="3" y="14"></rect><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M20 20h-3"></path></svg>Mostrar cartão digital</a>
-</section>
+</section><div role="group" aria-label="Atalhos" style="flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><a data-ir="Notas" href="#/Notas" style="min-height: 60px; border-radius: 16px; border: 1px solid #E6E3DA; background: #FFFFFF; color: #16201C; font-size: 14px; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px"><span style="color: #9E1C33; display: flex"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22" style="flex: none"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span>Notas</a><a data-ir="Inscricao" href="#/Inscricao" style="min-height: 60px; border-radius: 16px; border: 1px solid #E6E3DA; background: #FFFFFF; color: #16201C; font-size: 14px; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px"><span style="color: #9E1C33; display: flex"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22" style="flex: none"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg></span>Inscrições</a><a data-ir="Docente" href="#/Docente" style="min-height: 60px; border-radius: 16px; border: 1px solid #E6E3DA; background: #FFFFFF; color: #16201C; font-size: 14px; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px"><span style="color: #9E1C33; display: flex"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22" style="flex: none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>Mensagens</a></div>
 <section style="flex: none; background: #FFFFFF; border: 1px solid #E6E3DA; border-radius: 18px; padding: 2px 16px">
 <a aria-label="Idioma / Language: português. Mudar para inglês" data-ir="EN" href="#/EN" style="min-height: 52px; padding: 4px 0; display: flex; align-items: center; gap: 12px; color: #16201C; border-bottom: 1px solid #E6E3DA"><span style="color: #9E1C33"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"></path></svg></span><span style="flex: 1; font-size: 16px; font-weight: 500">Idioma / Language</span><span style="display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: #ECEAE4"><span style="min-width: 40px; min-height: 36px; border-radius: 8px; font-size: 14px; background: #FFFFFF; font-weight: 700; color: #16201C; display: flex; align-items: center; justify-content: center">PT</span><span style="min-width: 40px; min-height: 36px; border-radius: 8px; font-size: 14px; font-weight: 600; color: #55605B; display: flex; align-items: center; justify-content: center">EN</span></span></a>
 <a data-ir="Notificacoes" href="#/Notificacoes" style="min-height: 52px; padding: 4px 0; display: flex; align-items: center; gap: 12px; color: #16201C; border-bottom: 1px solid #E6E3DA">
@@ -2120,8 +2123,9 @@ const V = {
   ola: () => 'Olá, ' + DADOS.estudante.primeiroNome,
   avisosAria: () => (porLer() ? 'Avisos, ' + porLer() + ' por ler' : 'Avisos, todos lidos'),
   temPorLer: () => porLer() > 0,
-  alertaTitulo: () => { const a = DADOS.horario.find((x) => x.estado === 'sala'); return UC(a.uc).nome + ' mudou de sala'; },
-  alertaSub: () => { const a = DADOS.horario.find((x) => x.estado === 'sala'); return 'Agora no ' + a.sala + ' · avisado às 09:12'; },
+  alertaTitulo: () => 'Hoje há 2 alterações',
+  alerta1: () => { const a = DADOS.horario.find((x) => x.estado === 'sala'); return UC(a.uc).nome + ': agora no ' + a.sala; },
+  alerta2: () => { const a = DADOS.horario.find((x) => x.estado === 'cancelada'); return UC(a.uc).nome + ': cancelada'; },
   proxQuando: () => { const p = proximaAula(); return p ? 'Hoje · próxima aula daqui a ' + (minutos(p.ini) - minutos(DADOS.relogio.hora)) + ' min' : 'Hoje · não tens mais aulas'; },
   proxUC: () => { const p = proximaAula(); return p ? UC(p.uc).nome : ''; },
   proxSub: () => { const p = proximaAula(); return p ? p.ini + ' – ' + p.fim + ' · ' + p.sala + (p.edif ? ' · ' + p.edif : '') : ''; },
@@ -2218,8 +2222,9 @@ const V_EN = {
   hojeTexto: () => diaNome(DADOS.relogio.dia) + ', ' + dataLonga(DADOS.relogio.data),
   ola: () => 'Hi, ' + DADOS.estudante.primeiroNome,
   avisosAria: () => (porLer() ? 'Notices, ' + porLer() + ' unread' : 'Notices, all read'),
-  alertaTitulo: () => { const a = DADOS.horario.find((x) => x.estado === 'sala'); return UC(a.uc).nome + ' moved room'; },
-  alertaSub: () => { const a = DADOS.horario.find((x) => x.estado === 'sala'); return 'Now in ' + a.sala + ' · posted 09:12'; },
+  alertaTitulo: () => '2 changes today',
+  alerta1: () => { const a = DADOS.horario.find((x) => x.estado === 'sala'); return UC(a.uc).nome + ': now in ' + a.sala; },
+  alerta2: () => { const a = DADOS.horario.find((x) => x.estado === 'cancelada'); return UC(a.uc).nome + ': cancelled'; },
   proxQuando: () => { const p = proximaAula(); return p ? 'Today · next class in ' + (minutos(p.ini) - minutos(DADOS.relogio.hora)) + ' min' : 'Today · no more classes'; },
   proxComoChegar: () => { const p = proximaAula(); return 'Directions · ' + ((p && p.minutosAPe) || 5) + ' min walk'; },
   autocarroTexto: () => 'Bus to ' + DADOS.transporte.casa,
@@ -2855,22 +2860,37 @@ C.Inscricao = (root) => {
   $$('label', $('[data-lista="turnos"]', root)).forEach((lab) => {
     const inp = lab.querySelector('input');
     const t = E.turnos.find((x) => x.id === inp.value);
-    const vagas = lab.lastElementChild;
-    txt(vagas, t.vagas <= 0 ? L('Esgotado', 'Full') : t.vagas === 1 ? L('1 vaga', '1 place') : t.vagas + L(' vagas', ' places'));
-    inp.disabled = t.vagas <= 0 && E.inscricao !== t.id;
+    const vagas = lab.querySelector('[data-vagas]'), botao = lab.querySelector('[data-inscrever]'), meu = E.inscricao === t.id;
+    txt(vagas, meu ? L('O teu turno', 'Your group') : t.vagas <= 0 ? L('Esgotado', 'Full') : t.vagas === 1 ? L('1 vaga', '1 place') : t.vagas + L(' vagas', ' places'));
+    inp.disabled = t.vagas <= 0 && !meu;
     inp.checked = false;
     inp.removeAttribute('data-checked'); /* nenhum turno aparece pré-escolhido: toca-se no que se quer */
-    lab.setAttribute('aria-label', t.nome + ', ' + L(t.dia.toLowerCase() + ' ' + t.ini + ' às ' + t.fim, t.dia + ' ' + t.ini + ' to ' + t.fim) + ', ' + vagas.textContent);
-    /* Tocar num turno com vagas leva logo à confirmação: 3 toques a partir do Início, seja qual for o turno. */
+    const faz = meu ? L('Ver', 'View') : E.inscricao ? L('Trocar', 'Switch') : L('Inscrever', 'Register');
+    if (botao) txt(botao, faz);
+    lab.setAttribute('aria-label', t.nome + ', ' + L(t.dia.toLowerCase() + ' ' + t.ini + ' às ' + t.fim, t.dia + ' ' + t.ini + ' to ' + t.fim) + ', ' + vagas.textContent + (inp.disabled ? '' : '. ' + faz));
+    /* Tocar num turno com vagas inscreve logo, e dá para anular. Só a troca de turno pede confirmação, porque se perde
+       o lugar no anterior. */
     lab.addEventListener('click', (ev) => {
       if (inp.disabled) return;
       ev.preventDefault();
       E.turnoEscolhido = inp.value;
-      ir('InscricaoResumo');
+      if (E.inscricao && !meu) { ir('InscricaoResumo'); return; }
+      const r = ACOES.confirmarInscricao();
+      guardar();
+      ir(typeof r === 'string' ? r : 'InscricaoOK');
     });
   });
   fixarRadios(root);
 };
+
+C.InscricaoResumo = (root) => {
+  const ant = E.turnos.find((x) => x.id === E.inscricao);
+  if (!ant) return;
+  txt($('h1', root), L('Trocar de turno', 'Switch lab group'));
+  txt($('main h2', root), L('Vais trocar o ' + ant.nome + ' por este turno', 'You will switch from ' + ant.nome + ' to this group'));
+  $('[data-acao="confirmarInscricao"]', root).textContent = L('Confirmar troca', 'Confirm switch');
+};
+C.Pauta = () => { E.notas.forEach((n) => { if (n.id === 'mn-f1') n.nova = false; }); lerAviso('nota-mn'); };
 
 C.Propinas = (root) => {
   const lista = $('[data-lista="prestacoes"]', root);
@@ -3965,6 +3985,12 @@ const ACOES = {
     t.vagas -= 1;
     E.inscricao = t.id;
   },
+  anularInscricao() {
+    const t = E.turnos.find((x) => x.id === E.inscricao);
+    if (t) t.vagas += 1;
+    E.inscricao = null;
+    toast(L('Inscrição anulada. Podes escolher outro turno.', 'Registration cancelled. You can choose another group.'));
+  },
   pagarPropina() {
     const p = proxPrestacao();
     if (!p) { toast(L('Já não tens prestações por pagar.', 'You have no instalments left to pay.')); return 'Propinas'; }
@@ -4116,7 +4142,7 @@ const TAREFAS = [
   { id: '1', hta: 'T1 e T8', textoEN: 'Find out which room your next class is in and how to get there.', texto: 'Descobre em que sala é a tua próxima aula e como lá chegar.', minimo: 1,
     esperados: ['Main', 'Assistente', 'Horario', 'Alteracao', 'Mapa', 'UC'], sucesso: () => E.ecra === 'Mapa',
     resposta: 'Anfiteatro 2, Col. Verney. Termina sozinha quando abre «Como chegar» (ecrã do mapa).' },
-  { id: '2', hta: 'T2', textoEN: 'You have classes this afternoon. Are there any changes?', texto: 'Hoje tens aulas à tarde. Há alguma alteração?', minimo: 0,
+  { id: '2', hta: 'T2', textoEN: 'You have classes this afternoon. What has changed?', texto: 'Hoje tens aulas à tarde. Que alterações houve?', minimo: 0,
     esperados: ['Main', 'Assistente', 'Alteracao', 'AulaCancelada', 'Horario', 'Avisos'], sucesso: null,
     resposta: 'Eletrónica (14:00) mudou para o Anfiteatro 2 e Sistemas de Controlo (16:30) foi cancelada. Só conta como concluída se referir as duas. Marca tu o resultado assim que responder.' },
   { id: '3', hta: 'T3', textoEN: 'Add your timetable and assessment dates to Google Calendar.', texto: 'Passa o teu horário e as datas das avaliações para o Google Calendar.', minimo: 3,
@@ -4125,15 +4151,15 @@ const TAREFAS = [
     resposta: 'Termina sozinha quando exporta aulas e avaliações para o Google Calendar.' },
   { id: '4', hta: 'T4', textoEN: 'A new grade has been released. See which one it is and open the grade sheet.', texto: 'Saiu uma nota nova. Vê qual foi e abre a pauta.', minimo: 2,
     esperados: ['Main', 'Assistente', 'NotaDetalhe', 'Pauta', 'Notas', 'Academico', 'Avisos'], sucesso: () => E.ecra === 'Pauta',
-    resposta: 'Métodos Numéricos, 14 valores. Termina sozinha quando abre a pauta oficial.' },
+    resposta: 'Métodos Numéricos, 14 valores. Termina sozinha quando abre a pauta.' },
   { id: '5', hta: 'T7', textoEN: 'Book Wednesday’s lunch at the time with the shortest queue.', texto: 'Reserva o almoço de quarta-feira na hora com menos fila.', minimo: 3,
     esperados: ['Main', 'Assistente', 'Cantina', 'Reserva', 'Senha', 'CantinaEscolha'],
     sucesso: () => E.reservas.some((r) => r.dia === 'qua' && r.fila && PESO_FILA[r.fila] === Math.min.apply(null, filasDe(r.k, 'qua').map((f) => PESO_FILA[f[1]]))),
     resposta: 'Na Cantina do Col. Verney, a hora com menos fila é às 13:15. Termina sozinha quando a reserva fica feita.' },
-  { id: '6', hta: 'T5', textoEN: 'Register for an Industrial Automation lab group that still has places.', texto: 'Inscreve-te num turno prático de Automação Industrial que ainda tenha vagas.', minimo: 3,
+  { id: '6', hta: 'T5', textoEN: 'Register for an Industrial Automation lab group that still has places.', texto: 'Inscreve-te num turno prático de Automação Industrial que ainda tenha vagas.', minimo: 2,
     esperados: ['Main', 'Assistente', 'Academico', 'Inscricao', 'InscricaoResumo', 'InscricaoOK', 'Notas', 'Glossario'],
     sucesso: () => !!E.inscricao,
-    resposta: 'PL1 ou PL3 (o PL2 está esgotado). Caminho mais curto: Início › «Inscrição nos turnos» › PL1 ou PL3 › «Confirmar inscrição». Termina sozinha quando confirma a inscrição.' },
+    resposta: 'PL1 ou PL3 (o PL2 está esgotado). Caminho mais curto: Início › «Inscrição nos turnos» › «Inscrever» no PL1 ou no PL3. Termina sozinha quando fica inscrito.' },
   { id: '7', hta: 'T6', textoEN: 'Send a message to the Electronics lecturer.', texto: 'Envia uma mensagem ao docente de Eletrónica.', minimo: 3,
     esperados: ['Main', 'Assistente', 'Academico', 'Docente', 'DocenteEnviada', 'UC', 'Horario'],
     sucesso: () => E.mensagens.some((m) => m.nova && m.docente === 'ar'),
@@ -4239,7 +4265,7 @@ function terminarTarefa(resultado, silencioso) {
       tarefa: T.def.id, hta: T.def.hta, inicio: new Date(T.inicio).toISOString(), duracao: Math.round(dur * 10) / 10,
       dispositivo: DISPOSITIVOS[T.versao.disp].nome, idioma: T.versao.lang.toUpperCase(),
       toques: T.toques, minimo: T.def.minimo, vazios: T.vazios, voltar: T.voltar, desvios: T.desvios,
-      resultado, caminho: T.caminho.join(' > '), notas: '',
+      resultado, caminho: T.caminho.join(' > '), notas: T.recomecou ? L('Recomeçada', 'Restarted') : '',
     });
   }
   registar('fim', { tarefa: T.def.id, resultado, tentativa: T.id });
@@ -4704,23 +4730,50 @@ function mostrarPasso() {
     cartao('<h2>' + L('Só mais duas perguntas', 'Just two more questions') + '</h2>' + caixaPt('facil', L('O que foi mais fácil?', 'What was easiest?'), P.facil) +
       caixaPt('dificil', L('O que foi mais difícil ou te deixou confuso?', 'What was hardest or left you confused?'), P.dificil) + botaoPt('acabar', L('Terminar', 'Finish')));
   } else {
-    const toque = ehToque();
+    const partilhar = ehToque() && podePartilhar();
     cartao('<div class="sb-icone" aria-hidden="true">✓</div><h2>' + L('Falta só enviar', 'All that’s left is to send') + '</h2>' +
-      '<p>' + L('Os resultados estão só neste aparelho. Envia o ficheiro, por WhatsApp ou e-mail, a quem te mandou esta ligação.', 'The results are only on this device. Send the file, by WhatsApp or email, to the person who gave you this link.') + '</p>' +
-      (podePartilhar() ? (toque ? botaoPt('enviar', L('Enviar resultados', 'Send results')) + botaoPt('guardar', L('Guardar o ficheiro', 'Save the file'), 1) : botaoPt('guardar', L('Guardar o ficheiro', 'Save the file')) + botaoPt('enviar', L('Partilhar', 'Share'), 1))
-        : botaoPt('guardar', L('Guardar o ficheiro', 'Save the file'))) +
-      '<button type="button" class="pt-lig" data-pt="copiar">' + L('Copiar os resultados em texto', 'Copy the results as text') + '</button>' +
+      '<p>' + L('Carrega no botão, escolhe quem te mandou esta ligação e envia. Os resultados já vão escritos na mensagem.', 'Press the button, choose the person who gave you this link and send. Your results are already in the message.') + '</p>' +
+      '<a class="sb-botao" data-pt="whats" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(textoMensagem()) + '">' + L('Enviar por WhatsApp', 'Send by WhatsApp') + '</a>' +
+      '<p class="pt-nota">' + L('Não tens WhatsApp neste aparelho? Usa uma destas:', 'No WhatsApp on this device? Use one of these:') + '</p>' +
+      '<div class="pt-duas"><button type="button" class="sb-botao sec" data-pt="copiar">' + L('Copiar o texto', 'Copy the text') + '</button>' +
+      (partilhar ? botaoPt('enviar', L('Partilhar', 'Share'), 1) : botaoPt('guardar', L('Guardar ficheiro', 'Save a file'), 1)) + '</div>' +
       '<p class="pt-estado" role="status">' + esc(P.estado || '') + '</p><textarea class="pt-saida" readonly hidden></textarea>' +
       (PARTE.codigo && PARTE.codigo !== 'TESTE' ? '' : '<button type="button" class="pt-lig" data-pt="nova">' + L('Começar outra sessão neste aparelho', 'Start another session on this device') + '</button>'));
   }
 }
 
+/* tempo de uso: só conta com a página à vista e alguma ação no último minuto, para uma pausa a meio não contar */
+if (PARTE) {
+  let marca = Date.now(), acao = Date.now();
+  ['pointerdown', 'keydown', 'input', 'scroll'].forEach((t) => document.addEventListener(t, () => { acao = Date.now(); }, { capture: true, passive: true }));
+  setInterval(() => {
+    const a = Date.now(), P = REG.part;
+    if (P && P.inicio && !P.fim && !document.hidden && a - acao < 60000 && a - marca < 5000) P.ativo = (P.ativo || 0) + a - marca;
+    marca = a;
+  }, 1000);
+}
+
 /* ---- o ficheiro: primeiro um resumo que se lê, depois todos os dados */
 const nomeFicheiro = () => 'AlunUE_' + PARTE.sessao.toLowerCase() + '_' + REG.participante.codigo + '.txt';
+const minutosPt = () => { const P = REG.part; return P.inicio && P.fim ? Math.max(1, Math.round((P.ativo || Date.parse(P.fim) - Date.parse(P.inicio)) / 60000)) + ' min' : '—'; };
+/* A mensagem para o WhatsApp: curta e sem ficheiro, mas com tudo o que a análise precisa. A última linha guarda, por
+   tarefa, os toques no vazio (v), os «voltar» (b), os desvios (d) e os ecrãs por onde a pessoa passou. */
+function textoMensagem() {
+  const p = REG.participante, P = REG.part;
+  const quando = P.inicio ? new Date(P.inicio).toLocaleString('pt-PT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
+  const l = ['AlunUÉ, ' + (PARTE.sessao === 'Final' ? 'avaliação final' : 'teste piloto') + ', ' + p.codigo, [p.perfil || '—', versaoTxt(), quando, minutosPt()].join(', '), ''];
+  REG.tentativas.forEach((t) => {
+    l.push(t.tarefa + ' ' + ({ Sucesso: '✓', 'Sucesso com ajuda': '✓ com ajuda' }[t.resultado] || '✗') + ' ' + fmt1(t.duracao) + ' s, ' + t.toques + (t.toques === 1 ? ' toque' : ' toques'));
+    if (t.notas) l.push('   ' + t.notas);
+  });
+  REG.sus.forEach((s) => l.push('', 'SUS ' + fmt1(s.pontuacao) + ' (' + s.respostas.join(' ') + '), ' + s.adjetivo));
+  l.push('Mais fácil: ' + (P.facil || '—').replace(/\s+/g, ' '), 'Mais difícil: ' + (P.dificil || '—').replace(/\s+/g, ' '), '',
+    'Registo: ' + REG.tentativas.map((t) => t.tarefa + 'v' + t.vazios + 'b' + t.voltar + 'd' + t.desvios + ':' + t.caminho.replace(/ > /g, '.')).join('/'));
+  return l.join('\n');
+}
 function textoResultados() {
   const p = REG.participante, P = REG.part, h = (x) => (x ? new Date(x).toLocaleString('pt-PT', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—');
-  const min = P.inicio && P.fim ? Math.max(1, Math.round((Date.parse(P.fim) - Date.parse(P.inicio)) / 60000)) + ' min' : '—';
-  const l = ['AlunUÉ · Fase 3 · ' + (PARTE.sessao === 'Final' ? 'avaliação final' : 'teste piloto'), 'Participante: ' + p.codigo + ' · ' + (p.perfil || '—'), 'Versão: ' + versaoTxt(), 'Início: ' + h(P.inicio) + ' · Duração: ' + min, ''];
+  const l = ['AlunUÉ · Fase 3 · ' + (PARTE.sessao === 'Final' ? 'avaliação final' : 'teste piloto'), 'Participante: ' + p.codigo + ' · ' + (p.perfil || '—'), 'Versão: ' + versaoTxt(), 'Início: ' + h(P.inicio) + ' · Duração: ' + minutosPt(), ''];
   REG.tentativas.forEach((t) => {
     l.push('Tarefa ' + t.tarefa + ': ' + ({ Sucesso: 'concluída', 'Sucesso com ajuda': 'concluída com ajuda' }[t.resultado] || 'não concluída') + ' · ' + fmt1(t.duracao) + ' s · ' + t.toques + (t.toques === 1 ? ' toque' : ' toques') + ' (mínimo ' + t.minimo + ') · ' + t.dispositivo + ' ' + t.idioma);
     if (t.notas) l.push('   ' + t.notas);
@@ -4743,7 +4796,12 @@ const PT = {
     REG.part.inicio = new Date().toISOString();
     passo('tarefa', 0);
   },
-  comecar() { iniciarTarefa(TAREFAS[REG.part.i].id); desenharBarra(); },
+  comecar() {
+    const id = TAREFAS[REG.part.i].id, antes = REG.eventos.some((e) => e.tipo === 'inicio' && e.tarefa === id);
+    iniciarTarefa(id);
+    TAREFA.recomecou = antes; /* a página foi recarregada a meio desta tarefa: fica dito nos resultados */
+    desenharBarra();
+  },
   parar() {
     pausar();
     cartao('<b class="pt-n">' + deSete(REG.part.i) + '</b><h2>' + L('Queres passar à frente?', 'Do you want to skip this one?') + '</h2><p>' + frase(TAREFAS[REG.part.i]) + '</p>' +
@@ -4753,7 +4811,7 @@ const PT = {
   desistir() { terminarTarefa('Não concluída', true); },
   responder() {
     pausar();
-    cartao('<b class="pt-n">' + deSete(REG.part.i) + '</b><h2>' + frase(TAREFAS[REG.part.i]) + '</h2>' + caixaPt('resposta', L('Escreve o que descobriste na app:', 'Write what you found in the app:')) +
+    cartao('<b class="pt-n">' + deSete(REG.part.i) + '</b><h2>' + frase(TAREFAS[REG.part.i]) + '</h2>' + caixaPt('resposta', L('Escreve todas as alterações que encontraste:', 'Write down every change you found:')) +
       '<p class="pt-erro" role="alert"></p>' + botaoPt('responder2', L('Enviar resposta', 'Send answer')) + botaoPt('voltar', L('Voltar à app', 'Back to the app'), 1) +
       '<button type="button" class="pt-lig" data-pt="naosei">' + L('Não sei', 'I don’t know') + '</button>');
     $('#pt-resposta').focus();
@@ -4783,6 +4841,10 @@ const PT = {
     REG.part.fim = new Date().toISOString();
     passo('enviar');
   },
+  whats() {
+    marcarExportado('t', 's', 'e');
+    estadoPt(L('Quando a mensagem estiver enviada, podes fechar esta página. Obrigado!', 'Once the message is sent, you can close this page. Thank you!'));
+  },
   enviar() {
     navigator.share({ files: [ficheiroPt()] }).then(() => { marcarExportado('t', 's', 'e'); estadoPt(L('Se já o enviaste, está tudo. Podes fechar esta página. Obrigado!', 'If you have sent it, you are done. You can close this page. Thank you!')); },
       (e) => { if (!e || e.name !== 'AbortError') PT.guardar(); });
@@ -4794,7 +4856,7 @@ const PT = {
   },
   copiar() {
     const t = $('.pt-saida', sobre);
-    t.hidden = false; t.value = textoResultados();
+    t.hidden = false; t.value = textoMensagem();
     copiarTexto(t.value).then((ok) => { if (ok) { marcarExportado('t', 's', 'e'); estadoPt(L('Copiado. Cola numa mensagem e envia.', 'Copied. Paste it into a message and send it.')); } else { t.focus(); t.select(); estadoPt(L('Copia o texto acima e envia-o.', 'Copy the text above and send it.')); } });
   },
   nova(b) {
